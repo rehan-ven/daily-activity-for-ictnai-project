@@ -1,0 +1,4369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="sticker">
+<title>My Daily Activities — Interactive English Worksheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* Page and surfaces (Sticker style) */
+  --background: #fef7ff;
+  --surface-container-low: #ffffff;
+  --surface-container: #f8eef8;
+  --surface-container-high: #f2e8f2;
+
+  /* Ink */
+  --on-surface: #2e1a28;
+  --on-surface-variant: #604868;
+
+  /* Rules */
+  --outline: #907898;
+  --outline-variant: #dcc8e0;
+
+  /* Accents */
+  --primary: #c2207f;
+  --on-primary: #ffffff;
+  --primary-container: #f080c0;
+  --on-primary-container: #2e1a28;
+  --secondary: #7c52aa;
+  --on-secondary: #ffffff;
+  --secondary-container: #ece2f8;
+  --tertiary: #0096cc;
+  --tertiary-container: #dcf4fc;
+  --error: #c53030;
+  --error-container: #fde8e8;
+  --on-error: #ffffff;
+
+  /* Semantic */
+  --positive: #15803d;
+  --positive-container: #dcfce7;
+  --warning: #b45309;
+  --warning-container: #fef3c7;
+  --focus: #c2207f;
+
+  /* Data series */
+  --data-1: #c2207f;
+  --data-2: #7c52aa;
+  --data-3: #0096cc;
+  --data-4: #d96a00;
+  --data-context: #c8b8d0;
+
+  /* Illustration tokens */
+  --illus-skin: #ffd6b5;
+  --illus-cheek: #ff9eb5;
+  --illus-hair: #4a2c40;
+  --illus-shirt: #c2207f;
+  --illus-shirt-alt: #7c52aa;
+  --illus-pants: #2d4373;
+  --illus-pajama: #88b8e6;
+  --illus-sun: #f59e0b;
+  --illus-sun-light: #fde68a;
+  --illus-sky-morning: #fff3d6;
+  --illus-sky-afternoon: #e0f4ff;
+  --illus-sky-night: #24193b;
+  --illus-moon: #fef08a;
+  --illus-grass: #4ade80;
+  --illus-wood: #c08457;
+  --illus-water: #38bdf8;
+  --illus-white: #ffffff;
+  --illus-ink: #2e1a28;
+  --illus-bubble: #e0f7ff;
+
+  /* Fonts */
+  --font-headline: 'DM Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-label: 'DM Sans', sans-serif;
+
+  /* Shape */
+  --rounded: 1rem;
+  --rounded-lg: 2rem;
+  --rounded-full: 9999px;
+
+  /* Effects */
+  --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+  --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+  --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+  --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+  --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+  --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.32);
+  --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+  --pop-scale: scale(1.03);
+  --lift: translateY(-4px);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Type scale */
+  --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.65rem);
+  --headline-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.65rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Typography */
+.display {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--display-size);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0;
+  color: var(--on-surface);
+}
+.display em, .section-title em {
+  font-style: normal;
+  color: var(--primary);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--on-surface);
+}
+.subhead {
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.3;
+  margin: 0;
+  color: var(--on-surface);
+}
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+.muted {
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticker Cards & Surfaces */
+.card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg);
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+}
+.card.tint-sky { box-shadow: var(--shadow-sky); }
+.card.tint-grape { box-shadow: var(--shadow-grape); }
+.card.tint-positive { box-shadow: var(--shadow-positive); }
+.hero-panel {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-xl);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-full);
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+  user-select: none;
+}
+.btn:hover:not(:disabled) { transform: var(--pop-scale); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.48; cursor: not-allowed; }
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+.btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  box-shadow: var(--shadow-grape);
+}
+.btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+.btn-soft {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  box-shadow: var(--shadow-sky);
+}
+.btn-soft:hover:not(:disabled) {
+  background: var(--surface-container-high);
+  box-shadow: var(--shadow-sky-deep);
+}
+.btn-danger {
+  background: var(--error);
+  color: var(--on-error);
+  box-shadow: var(--shadow-pink);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--primary);
+  padding: var(--space-sm) var(--space-md);
+}
+.btn-ghost:hover:not(:disabled) { background: var(--surface-container); }
+.btn-sm {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.9rem;
+}
+
+/* Badges & Chips */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.badge.grape {
+  background: var(--secondary-container);
+  color: var(--secondary);
+}
+.badge.sky {
+  background: var(--tertiary-container);
+  color: var(--on-surface);
+}
+.badge.positive {
+  background: var(--positive-container);
+  color: var(--positive);
+}
+.badge.warning {
+  background: var(--warning-container);
+  color: var(--warning);
+}
+.badge.error {
+  background: var(--error-container);
+  color: var(--error);
+}
+
+/* Inputs with always-visible labels */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--on-surface-variant);
+}
+.input-pill, .select-pill {
+  width: 100%;
+  min-height: 46px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 600;
+  transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.select-pill {
+  padding-right: var(--space-xl);
+  cursor: pointer;
+}
+.input-pill:focus, .select-pill:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--surface-container-low);
+  box-shadow: var(--shadow-pink);
+}
+
+/* Top Workspace Bar */
+.workspace-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-grape);
+  padding: var(--space-md) var(--space-lg);
+}
+.workspace-identity, .workspace-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  font-weight: 800;
+  color: var(--primary);
+}
+
+/* Progress Bar (Lollipop Data Mark) */
+.progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.progress-track {
+  width: 100%;
+  height: 14px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-high);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--rounded-full);
+  background: var(--tertiary);
+  transition: width var(--dur-long) var(--ease-bounce);
+}
+.progress-fill.pink { background: var(--primary); }
+.progress-fill.grape { background: var(--secondary); }
+.progress-fill.positive { background: var(--positive); }
+
+/* Activity Navigation Strip */
+.nav-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  width: 100%;
+}
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.nav-pill:hover {
+  transform: var(--pop-scale);
+  box-shadow: var(--shadow-sky);
+}
+.nav-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+.nav-pill.done {
+  background: var(--positive-container);
+  border-color: var(--positive);
+  color: var(--positive);
+}
+.nav-pill.done.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Welcome Screen Layout */
+.welcome-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.welcome-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.hero-illustration-stage {
+  background: var(--surface-container);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  box-shadow: var(--shadow-sky);
+}
+.mini-scene-tile {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  box-shadow: var(--shadow-pink);
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce);
+  border: none;
+}
+.mini-scene-tile:hover { transform: var(--lift); }
+.mini-scene-tile span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.saved-profiles-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+/* Adaptive Card Grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.card-grid-lg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+/* Vocab Picture Cards */
+.vocab-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg) var(--space-md);
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+}
+.vocab-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+.vocab-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+.vocab-card:hover { transform: var(--lift); }
+.vocab-card.explored { border-color: var(--positive); }
+.vocab-art {
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--rounded);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-container);
+}
+.vocab-title {
+  font-weight: 800;
+  font-size: 1.08rem;
+  color: var(--on-surface);
+  margin: 0;
+}
+.vocab-example {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--secondary-container);
+  color: var(--on-surface);
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* Option Cards */
+.options-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 50px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-full);
+  border: 3px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-pink);
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.option-btn:hover:not(:disabled) {
+  transform: var(--pop-scale);
+  border-color: var(--primary);
+}
+.option-btn.correct {
+  background: var(--positive-container);
+  border-color: var(--positive);
+  color: var(--positive);
+}
+.option-btn.wrong {
+  background: var(--error-container);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+/* Feedback Banner */
+.feedback-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  margin-top: var(--space-md);
+  line-height: 1.5;
+}
+.feedback-banner.success {
+  background: var(--positive-container);
+  color: var(--positive);
+}
+.feedback-banner.retry {
+  background: var(--warning-container);
+  color: var(--on-surface);
+  border-left: 5px solid var(--warning);
+}
+.feedback-banner.error {
+  background: var(--error-container);
+  color: var(--error);
+}
+.feedback-banner.info {
+  background: var(--secondary-container);
+  color: var(--secondary);
+}
+.feedback-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 800;
+  font-size: 1rem;
+}
+.feedback-detail {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Interactive Clock */
+.clock-lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.clock-face-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  background: var(--surface-container);
+  padding: var(--space-lg);
+  border-radius: var(--rounded-lg);
+}
+.clock-readout {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--primary);
+  text-align: center;
+}
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+/* Sequencing Cards */
+.sequence-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.sequence-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  border: 3px solid var(--outline-variant);
+  box-shadow: var(--shadow-grape);
+  cursor: grab;
+  transition: transform var(--dur-short) var(--ease-bounce);
+}
+.sequence-item.correct {
+  border-color: var(--positive);
+  background: var(--positive-container);
+}
+.sequence-item.wrong {
+  border-color: var(--warning);
+  background: var(--warning-container);
+}
+.sequence-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.sequence-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.step-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--rounded-full);
+  background: var(--secondary);
+  color: var(--on-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.seq-controls { display: flex; gap: var(--space-xs); }
+.match-thumb {
+  width: 72px;
+  height: 54px;
+  border-radius: var(--rounded);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Fill in the blank & Word tiles */
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+}
+.word-tile {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-lg);
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--secondary);
+  background: var(--surface-container-low);
+  color: var(--secondary);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-grape);
+  transition: transform var(--dur-short) var(--ease-bounce);
+}
+.word-tile:hover:not(:disabled) { transform: var(--pop-scale); }
+.word-tile.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.word-tile.used { opacity: 0.45; }
+.sentence-card {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  box-shadow: var(--shadow-sky);
+}
+.sentence-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.blank-slot {
+  min-width: 130px;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 2px dashed var(--primary);
+  background: var(--surface-container);
+  font-weight: 800;
+  color: var(--primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.blank-slot.correct {
+  border-style: solid;
+  border-color: var(--positive);
+  background: var(--positive-container);
+  color: var(--positive);
+}
+.blank-slot.wrong {
+  border-style: solid;
+  border-color: var(--warning);
+  background: var(--warning-container);
+  color: var(--warning);
+}
+
+/* Reading Passage */
+.reading-card {
+  background: var(--surface-container);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-grape);
+  line-height: 1.75;
+  font-size: 1.06rem;
+}
+
+/* Scramble Tray */
+.scramble-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.answer-tray {
+  min-height: 58px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  border: 2px dashed var(--outline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Timeline Creator */
+.timeline-slot-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-sky);
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-md);
+  align-items: end;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--rounded);
+  overflow: hidden;
+}
+.data-table th {
+  background: var(--surface-container);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+.data-table td {
+  padding: var(--space-md);
+  font-weight: 600;
+  vertical-align: middle;
+}
+.data-table tbody tr:nth-child(even) td {
+  background: var(--surface-container);
+}
+.data-table tbody tr.is-current-user td {
+  background: var(--secondary-container);
+}
+
+/* Results, Dashboard & Leaderboard */
+.results-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.stat-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-grape);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.stat-value {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1.1;
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+  justify-content: space-between;
+}
+.table-scroll {
+  overflow-x: auto;
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  box-shadow: var(--shadow-sky);
+}
+.activity-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+.score-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  align-items: center;
+}
+.hidden { display: none !important; }
+
+@media (max-width: 820px) {
+  .welcome-grid, .clock-lab-grid, .results-hero {
+    grid-template-columns: 1fr;
+  }
+  .timeline-slot-card {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-sm);
+    gap: var(--space-md);
+  }
+  .hero-panel {
+    padding: var(--space-lg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid" id="app-root">
+  <!-- Top Workspace Bar -->
+  <header class="workspace-bar hidden" id="workspace-header">
+    <div class="workspace-identity">
+      <button type="button" class="btn btn-soft btn-sm" onclick="goHome()" aria-label="Switch student or return to registration">
+        <i data-lucide="user-round" aria-hidden="true"></i>
+        <span>Switch Student</span>
+      </button>
+      <span class="badge" id="hdr-student-badge">Student</span>
+      <span class="badge sky tabular" id="hdr-id-badge">ID</span>
+      <span class="badge grape tabular" id="hdr-rank-badge">Rank —</span>
+    </div>
+
+    <div class="workspace-stats">
+      <span class="badge positive" id="hdr-save-status" aria-live="polite">Saved</span>
+      <div class="score-pill tabular" aria-live="polite">
+        <i data-lucide="star" aria-hidden="true"></i>
+        <span>Score: <strong id="hdr-score">0</strong> / <span id="hdr-max-score">100</span> pts</span>
+      </div>
+      <div class="score-pill tabular" aria-live="polite">
+        <i data-lucide="target" aria-hidden="true"></i>
+        <span>Accuracy: <strong id="hdr-accuracy">0%</strong></span>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" id="sound-toggle-btn" onclick="toggleSound()">
+        <i data-lucide="volume-2" aria-hidden="true"></i>
+        <span id="sound-toggle-label">Sound On</span>
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openLeaderboardPage()">
+        <i data-lucide="trophy" aria-hidden="true"></i>
+        <span>Leaderboard</span>
+      </button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="openTeacherDashboard()">
+        <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+        <span>Teacher</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="openResultsPage()">
+        <i data-lucide="award" aria-hidden="true"></i>
+        <span>Feedback</span>
+      </button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="kicker" id="hdr-progress-label">Worksheet Progress: 0%</span>
+        <span class="kicker tabular" id="hdr-completed-count">0 / 8 Activities Completed</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hdr-progress-bar">
+        <div class="progress-fill" id="hdr-progress-fill"></div>
+      </div>
+    </div>
+    <nav class="nav-strip" id="activity-nav-strip" aria-label="Worksheet activities"></nav>
+  </header>
+
+  <!-- Main Dynamic Stage -->
+  <main id="stage-container"></main>
+</div>
+
+<api-shim></api-shim>
+<script>
+/* =========================================================================
+   1. ELEMENTARY SCHOOL (SD) ENGLISH CURRICULUM DATA
+   ========================================================================= */
+const ACTIVITIES = [
+  { id: `sd1`, title: `1. Vocabulary`, maxPts: 10 },
+  { id: `sd2`, title: `2. Time & Clock`, maxPts: 10 },
+  { id: `sd3`, title: `3. Order Routine`, maxPts: 8 },
+  { id: `sd4`, title: `4. Fill Blanks`, maxPts: 12 },
+  { id: `sd5`, title: `5. Reading`, maxPts: 10 },
+  { id: `sd6`, title: `6. Sentence Builder`, maxPts: 10 },
+  { id: `sd7`, title: `7. My Timeline`, maxPts: 10 },
+  { id: `partC`, title: `8. Challenge`, maxPts: 30 }
+];
+const MAX_TOTAL_SCORE = 100;
+
+const VOCAB_CORE = [
+  { id: `wake_up`, phrase: `Wake up`, tip: `Stop sleeping and open your eyes in the morning.`, example: `I wake up at five o'clock.` },
+  { id: `make_bed`, phrase: `Make my bed`, tip: `Pull up your blanket and arrange your pillow neatly.`, example: `I make my bed right after waking up.` },
+  { id: `brush_teeth`, phrase: `Brush my teeth`, tip: `Clean your teeth with a toothbrush and toothpaste.`, example: `I brush my teeth twice a day.` },
+  { id: `take_shower`, phrase: `Take a shower`, tip: `Wash your body with water and soap in the bathroom.`, example: `I take a shower before breakfast.` },
+  { id: `get_dressed`, phrase: `Get dressed`, tip: `Put on your clothes or school uniform.`, example: `I get dressed for school at six.` },
+  { id: `have_breakfast`, phrase: `Have breakfast`, tip: `Eat your first healthy meal in the morning.`, example: `I have breakfast with my family.` },
+  { id: `go_school`, phrase: `Go to school`, tip: `Travel to school to learn with your teacher and friends.`, example: `I go to school at seven o'clock.` },
+  { id: `study`, phrase: `Study`, tip: `Learn new lessons, read, and practice school subjects.`, example: `I study English and math at school.` },
+  { id: `have_lunch`, phrase: `Have lunch`, tip: `Eat your midday meal in the afternoon.`, example: `I have lunch at twelve o'clock.` },
+  { id: `do_homework`, phrase: `Do my homework`, tip: `Complete your school exercises at home.`, example: `I do my homework in the afternoon.` },
+  { id: `watch_tv`, phrase: `Watch television`, tip: `Enjoy a favorite show on TV during your free time.`, example: `I watch television after dinner.` },
+  { id: `go_bed`, phrase: `Go to bed`, tip: `Lie down in bed at night to rest and sleep.`, example: `I go to bed at nine o'clock.` }
+];
+
+const VOCAB_EXTRA = [
+  { id: `play_friends`, phrase: `Play with friends`, tip: `Have fun playing games outdoors or indoors with friends.`, example: `I play with friends in the afternoon.` },
+  { id: `read_book`, phrase: `Read a book`, tip: `Look at stories or facts on the pages of a book.`, example: `I read a book before sleeping.` },
+  { id: `help_parents`, phrase: `Help my parents`, tip: `Assist mom and dad with chores at home.`, example: `I help my parents clean the table.` },
+  { id: `wash_dishes`, phrase: `Wash the dishes`, tip: `Clean plates, bowls, and spoons after a meal.`, example: `I wash the dishes after dinner.` },
+  { id: `clean_room`, phrase: `Clean my room`, tip: `Put away toys and books so your bedroom stays tidy.`, example: `I clean my room every weekend.` },
+  { id: `have_dinner`, phrase: `Have dinner`, tip: `Eat your evening meal with your family.`, example: `I have dinner at seven in the evening.` }
+];
+
+const ALL_VOCAB = [...VOCAB_CORE, ...VOCAB_EXTRA];
+
+const VOCAB_QUIZ = [
+  {
+    id: `vq1`,
+    artId: `brush_teeth`,
+    prompt: `Which activity means cleaning your teeth with a toothbrush and toothpaste?`,
+    options: [`Brush my teeth`, `Make my bed`, `Take a shower`],
+    answer: `Brush my teeth`,
+    explain: `"Brush my teeth" means cleaning your teeth in the morning and before bed.`,
+    tip: `Look for the word "teeth" and "toothbrush" as your clue!`
+  },
+  {
+    id: `vq2`,
+    artId: `have_breakfast`,
+    prompt: `Which phrase means eating your first meal in the morning?`,
+    options: [`Have lunch`, `Have breakfast`, `Have dinner`],
+    answer: `Have breakfast`,
+    explain: `"Breakfast" is the morning meal, "lunch" is midday, and "dinner" is in the evening.`,
+    tip: `Remember: Breakfast = Morning, Lunch = Midday, Dinner = Night.`
+  },
+  {
+    id: `vq3`,
+    artId: `get_dressed`,
+    prompt: `What do you do when you put on your school uniform?`,
+    options: [`Get dressed`, `Go to bed`, `Wash the dishes`],
+    answer: `Get dressed`,
+    explain: `"Get dressed" means putting on clothes or a school uniform.`,
+    tip: `Think of "dress" = clothes!`
+  },
+  {
+    id: `vq4`,
+    artId: `do_homework`,
+    prompt: `Which activity means completing your school exercises at home?`,
+    options: [`Play with friends`, `Do my homework`, `Watch television`],
+    answer: `Do my homework`,
+    explain: `"Do my homework" means finishing school tasks at home after school.`,
+    tip: `In English, homework always pairs with the verb "do" ("do my homework").`
+  },
+  {
+    id: `vq5`,
+    artId: `go_bed`,
+    prompt: `Which phrase describes lying down at night to sleep?`,
+    options: [`Wake up`, `Go to school`, `Go to bed`],
+    answer: `Go to bed`,
+    explain: `"Go to bed" means going to sleep at night, while "wake up" starts the morning.`,
+    tip: `Nighttime ends with "go to bed".`
+  }
+];
+
+const CLOCK_PRESETS = [
+  { hour: 5, min: 0, text: `Five o'clock` },
+  { hour: 6, min: 30, text: `Half past six` },
+  { hour: 7, min: 0, text: `Seven o'clock` },
+  { hour: 12, min: 0, text: `Twelve o'clock` },
+  { hour: 9, min: 0, text: `Nine o'clock` }
+];
+
+const CLOCK_QUIZ = [
+  {
+    id: `c1`, hour: 6, min: 0, label: `6:00`,
+    options: [`Six o'clock`, `Half past six`, `Seven o'clock`],
+    answer: `Six o'clock`,
+    wrongReasons: {
+      "Half past six": `"Half past six" means 6:30, where the blue minute hand points down to 6. Here the minute hand points straight up to 12!`,
+      "Seven o'clock": `Look closely at the shorter hour hand — it points directly to 6, not 7.`
+    },
+    rightReason: `When the minute hand points straight up to 12 (:00) and the hour hand points to 6, we say "Six o'clock".`,
+    tip: `Minute hand on 12 = "o'clock".`
+  },
+  {
+    id: `c2`, hour: 7, min: 30, label: `7:30`,
+    options: [`Seven o'clock`, `Half past seven`, `Half past eight`],
+    answer: `Half past seven`,
+    wrongReasons: {
+      "Seven o'clock": `"Seven o'clock" is 7:00, when the minute hand is at 12. Here the minute hand is halfway around at 6 (:30)!`,
+      "Half past eight": `Notice the shorter hour hand is halfway between 7 and 8 — it has passed 7, not 8 yet!`
+    },
+    rightReason: `When the minute hand points down to 6 (:30) and the hour hand is just past 7, we say "Half past seven".`,
+    tip: `Minute hand on 6 (:30) = "Half past" + the hour it just passed.`
+  },
+  {
+    id: `c3`, hour: 8, min: 0, label: `8:00`,
+    options: [`Half past eight`, `Nine o'clock`, `Eight o'clock`],
+    answer: `Eight o'clock`,
+    wrongReasons: {
+      "Half past eight": `"Half past eight" would be 8:30 with the minute hand at 6. On this clock, the minute hand points to 12 (:00).`,
+      "Nine o'clock": `Check the shorter hour hand — it is pointing at 8, one number before 9.`
+    },
+    rightReason: `The hour hand is on 8 and the minute hand is on 12 (:00), so it is "Eight o'clock".`,
+    tip: `Always read the shorter hour hand first, then check if the longer hand is at 12 or 6.`
+  },
+  {
+    id: `c4`, hour: 9, min: 30, label: `9:30`,
+    options: [`Half past nine`, `Nine o'clock`, `Ten o'clock`],
+    answer: `Half past nine`,
+    wrongReasons: {
+      "Nine o'clock": `9:00 would have the minute hand pointing up to 12. Here it points down to 6 (:30), which means "half past".`,
+      "Ten o'clock": `The hour hand is between 9 and 10, so it is past 9 — not 10:00 yet!`
+    },
+    rightReason: `Because the minute hand is on 6 (:30) and the hour hand is past 9, we say "Half past nine".`,
+    tip: `Between 9 and 10 with minute hand at 6 = Half past nine.`
+  },
+  {
+    id: `c5`, hour: 12, min: 0, label: `12:00`,
+    options: [`Half past twelve`, `Twelve o'clock`, `One o'clock`],
+    answer: `Twelve o'clock`,
+    wrongReasons: {
+      "Half past twelve": `"Half past twelve" is 12:30 (minute hand at 6). Here both hands point straight up to 12!`,
+      "One o'clock": `Both the hour hand and minute hand point directly at 12, not 1.`
+    },
+    rightReason: `When both hands point straight up to 12 (12:00), it is "Twelve o'clock".`,
+    tip: `When both hands point straight up together, it is 12:00!`
+  }
+];
+
+const SEQUENCE_CORRECT = [
+  { id: `seq_wake`, artId: `wake_up`, text: `Wake up.`, why: `Every day starts when you wake up in the morning.` },
+  { id: `seq_brush`, artId: `brush_teeth`, text: `Brush my teeth.`, why: `Right after getting out of bed, we brush our teeth to keep them fresh.` },
+  { id: `seq_shower`, artId: `take_shower`, text: `Take a shower.`, why: `Before putting on a uniform or eating breakfast, we take a morning shower.` },
+  { id: `seq_breakfast`, artId: `have_breakfast`, text: `Have breakfast.`, why: `Once clean and dressed, we eat breakfast to get energy for school.` },
+  { id: `seq_school`, artId: `go_school`, text: `Go to school.`, why: `After breakfast, it is time to head to school for morning classes.` },
+  { id: `seq_homework`, artId: `do_homework`, text: `Do my homework.`, why: `After coming home from school in the afternoon, we finish our homework.` },
+  { id: `seq_dinner`, artId: `have_dinner`, text: `Have dinner.`, why: `In the evening, families eat dinner together.` },
+  { id: `seq_bed`, artId: `go_bed`, text: `Go to bed.`, why: `At night after dinner, we rest and go to bed.` }
+];
+
+const SEQUENCE_INITIAL = [
+  `seq_school`, `seq_wake`, `seq_dinner`, `seq_brush`,
+  `seq_breakfast`, `seq_bed`, `seq_homework`, `seq_shower`
+];
+
+const WORD_BANK = [`wake up`, `breakfast`, `school`, `homework`, `dinner`, `sleep`];
+const FILL_BLANKS = [
+  {
+    id: `fb1`, before: `I`, after: `at five o'clock every morning.`, answer: `wake up`,
+    wrongReasons: {
+      'breakfast': `"Breakfast" is a noun (a meal). After "I", this sentence needs an action verb that happens at 5:00 AM!`,
+      'school': `"School" is a place, not an action verb. You need a verb after "I".`,
+      'homework': `"Homework" is a noun, not an action verb. Look for the morning action!`,
+      'dinner': `"Dinner" is an evening meal, and this sentence needs a verb for 5:00 in the morning.`,
+      'sleep': `At five o'clock in the morning, a daily routine starts — we don't sleep at the start of the morning!`
+    },
+    rightReason: `"Wake up" is the phrasal verb that fits right after "I" for starting the morning at 5:00.`,
+    tip: `Simple Present with "I" uses the base verb: "I wake up".`
+  },
+  {
+    id: `fb2`, before: `I have`, after: `before going to school.`, answer: `breakfast`,
+    wrongReasons: {
+      'wake up': `After "I have ___", we need a meal noun, not the verb "wake up".`,
+      'school': `"I have school before going to school" repeats "school" and doesn't name a meal.`,
+      'homework': `Normally you do homework after school, and the verb for homework is "do", not "have".`,
+      'dinner': `"Dinner" is eaten at night, not before going to school in the morning!`,
+      'sleep': `"Sleep" doesn't fit after "I have" before going to school.`
+    },
+    rightReason: `"Breakfast" is the morning meal you eat ("have breakfast") before leaving for school.`,
+    tip: `Use "have" + meal name: "have breakfast", "have lunch", "have dinner".`
+  },
+  {
+    id: `fb3`, before: `I go to`, after: `at seven o'clock.`, answer: `school`,
+    wrongReasons: {
+      'wake up': `After "I go to ___", we need a place! "Wake up" is an action, not a place.`,
+      'breakfast': `We don't say "go to breakfast at seven" when describing going to a place to study.`,
+      'homework': `"Homework" is work you do, not a place you go to at 7:00.`,
+      'dinner': `"Dinner" is an evening meal, not a place you travel to at 7:00.`,
+      'sleep': `You say "go to sleep" at night, whereas 7:00 AM is when students head to class!`
+    },
+    rightReason: `"School" is the place after "go to" where students arrive in the morning at seven o'clock.`,
+    tip: `"Go to" + place tells where you travel.`
+  },
+  {
+    id: `fb4`, before: `I do my`, after: `in the afternoon.`, answer: `homework`,
+    wrongReasons: {
+      'wake up': `After "I do my ___", we need a noun! "Wake up" is a verb.`,
+      'breakfast': `You don't "do" breakfast — you "have" breakfast in the morning.`,
+      'school': `We don't say "do my school" — we say "go to school".`,
+      'dinner': `Dinner happens at night and uses "have", not "do my".`,
+      'sleep': `We don't say "do my sleep" in English.`
+    },
+    rightReason: `"Homework" pairs naturally with "do my" and is done in the afternoon after school.`,
+    tip: `Always pair "homework" with "do": "I do my homework".`
+  },
+  {
+    id: `fb5`, before: `I have`, after: `with my family at night.`, answer: `dinner`,
+    wrongReasons: {
+      'wake up': `After "I have ___", we need a meal noun, not the verb "wake up".`,
+      'breakfast': `"Breakfast" is the morning meal, while this sentence says "at night".`,
+      'school': `You don't eat or "have school with my family at night".`,
+      'homework': `Homework uses the verb "do", not "have", and isn't a family meal at night.`,
+      'sleep': `We eat a meal with family at night — "have sleep" is not natural English here.`
+    },
+    rightReason: `"Dinner" is the meal you have with your family in the evening/night.`,
+    tip: `Look for time clues like "at night" to choose the right meal.`
+  },
+  {
+    id: `fb6`, before: `I`, after: `at nine o'clock.`, answer: `sleep`,
+    wrongReasons: {
+      'wake up': `Nine o'clock at night is bedtime; "wake up" was already used for 5:00 AM!`,
+      'breakfast': `After "I", there is no "have", and you don't eat breakfast at 9:00 PM bedtime.`,
+      'school': `You can't say "I school" — "school" is a noun, not an action verb.`,
+      'homework': `You can't say "I homework" without the verb "do".`,
+      'dinner': `You can't say "I dinner" without the verb "have".`
+    },
+    rightReason: `"Sleep" is an action verb that fits directly after "I" at bedtime (nine o'clock).`,
+    tip: `Check if the blank already has a helper verb ("have", "do") or needs a main verb directly after "I".`
+  }
+];
+
+const READING_PASSAGE = [
+  `My name is Dika. I wake up at five o'clock every morning. First, I make my bed and brush my teeth. Then, I take a shower and get dressed. At six o'clock, I have breakfast with my family. I go to school at seven o'clock.`,
+  `I come home at two o'clock in the afternoon. After that, I have lunch and take a rest. In the afternoon, I do my homework and play with my friends. At seven o'clock, I have dinner with my family. Finally, I brush my teeth and go to bed at nine o'clock.`
+];
+
+const READING_QUESTIONS = [
+  {
+    id: `rq1`,
+    question: `1. What time does Dika wake up?`,
+    options: [`At five o'clock`, `At six o'clock`, `At seven o'clock`, `At nine o'clock`],
+    answer: `At five o'clock`,
+    wrongReasons: {
+      "At six o'clock": `Six o'clock is when Dika has breakfast with his family, not when he wakes up.`,
+      "At seven o'clock": `Seven o'clock is when Dika goes to school (and later has dinner), not wake-up time.`,
+      "At nine o'clock": `Nine o'clock at night is when Dika goes to bed.`
+    },
+    explain: `Sentence 2 of paragraph 1 says: "I wake up at five o'clock every morning."`
+  },
+  {
+    id: `rq2`,
+    question: `2. What does he do after making his bed?`,
+    options: [`Have breakfast`, `Brush his teeth`, `Go to school`, `Play with friends`],
+    answer: `Brush his teeth`,
+    wrongReasons: {
+      'Have breakfast': `Dika has breakfast later at six o'clock, after taking a shower and getting dressed.`,
+      'Go to school': `Going to school happens much later at seven o'clock.`,
+      'Play with friends': `Dika plays with his friends in the afternoon after doing homework.`
+    },
+    explain: `Paragraph 1 says: "First, I make my bed and brush my teeth."`
+  },
+  {
+    id: `rq3`,
+    question: `3. What time does he go to school?`,
+    options: [`At five o'clock`, `At six o'clock`, `At seven o'clock`, `At two o'clock`],
+    answer: `At seven o'clock`,
+    wrongReasons: {
+      "At five o'clock": `Five o'clock is when Dika wakes up.`,
+      "At six o'clock": `Six o'clock is when Dika has breakfast.`,
+      "At two o'clock": `Two o'clock in the afternoon is when Dika comes home from school!`
+    },
+    explain: `At the end of paragraph 1, Dika writes: "I go to school at seven o'clock."`
+  },
+  {
+    id: `rq4`,
+    question: `4. What does he do in the afternoon?`,
+    options: [
+      `Take a shower and get dressed`,
+      `Have breakfast with his family`,
+      `Do his homework and play with his friends`,
+      `Go to bed`
+    ],
+    answer: `Do his homework and play with his friends`,
+    wrongReasons: {
+      "Take a shower and get dressed": `Taking a shower and getting dressed happen in the early morning before breakfast.`,
+      "Have breakfast with his family": `Breakfast happens at six o'clock in the morning, not the afternoon.`,
+      "Go to bed": `Dika goes to bed at nine o'clock at night.`
+    },
+    explain: `Paragraph 2 states: "In the afternoon, I do my homework and play with my friends."`
+  },
+  {
+    id: `rq5`,
+    question: `5. What time does he go to bed?`,
+    options: [`At seven o'clock`, `At eight o'clock`, `At nine o'clock`, `At ten o'clock`],
+    answer: `At nine o'clock`,
+    wrongReasons: {
+      "At seven o'clock": `At seven o'clock in the evening, Dika has dinner with his family.`,
+      "At eight o'clock": `Eight o'clock is not mentioned in Dika's story.`,
+      "At ten o'clock": `Ten o'clock is too late — Dika finishes his day earlier!`
+    },
+    explain: `The final sentence says: "Finally, I brush my teeth and go to bed at nine o'clock."`
+  }
+];
+
+const SCRAMBLE_ITEMS = [
+  {
+    id: `sc1`,
+    words: [`wake`, `I`, `at`, `five`, `up`, `o'clock.`],
+    answer: `I wake up at five o'clock.`,
+    tip: `Start with Subject ("I") + Verb ("wake up") + Time ("at five o'clock.").`
+  },
+  {
+    id: `sc2`,
+    words: [`breakfast`, `She`, `every`, `has`, `morning.`],
+    answer: `She has breakfast every morning.`,
+    tip: `Start with "She", use singular third-person verb "has", then "breakfast every morning."`
+  },
+  {
+    id: `sc3`,
+    words: [`school`, `He`, `to`, `goes`, `at`, `seven.`],
+    answer: `He goes to school at seven.`,
+    tip: `Start with "He", then verb "goes" (with -es for He), then "to school at seven."`
+  },
+  {
+    id: `sc4`,
+    words: [`homework`, `my`, `do`, `I`, `afternoon`, `the`, `in.`],
+    answer: `I do my homework in the afternoon.`,
+    tip: `Put Subject ("I") + Verb ("do") + Object ("my homework") + Time ("in the afternoon.").`
+  },
+  {
+    id: `sc5`,
+    words: [`bed`, `They`, `at`, `go`, `nine`, `to`, `o'clock.`],
+    answer: `They go to bed at nine o'clock.`,
+    tip: `Start with "They", then "go to bed", and end with "at nine o'clock."`
+  }
+];
+
+const TIMELINE_CATEGORIES = [
+  { id: `early_morning`, label: `Early Morning`, defaultTime: `5:00 AM`, options: [`Wake up`, `Make my bed`, `Brush my teeth`, `Take a shower`] },
+  { id: `morning`, label: `Morning`, defaultTime: `7:00 AM`, options: [`Have breakfast`, `Get dressed`, `Go to school`, `Study`] },
+  { id: `afternoon`, label: `Afternoon`, defaultTime: `3:00 PM`, options: [`Have lunch`, `Do my homework`, `Play with friends`, `Clean my room`] },
+  { id: `evening`, label: `Evening`, defaultTime: `7:00 PM`, options: [`Have dinner`, `Help my parents`, `Wash the dishes`, `Watch television`] },
+  { id: `night`, label: `Night`, defaultTime: `9:00 PM`, options: [`Brush my teeth`, `Read a book`, `Go to bed`, `Sleep`] }
+];
+
+const CHALLENGE_STEPS = [
+  {
+    id: `ch1`, artId: `wake_up`, correctActivity: `Wake up`, correctOrder: `1`, correctTime: `5:00 AM`,
+    hint: `Milo is stretching in bed as the sun rises — that is "Wake up", Step 1 of the day at 5:00 AM.`
+  },
+  {
+    id: `ch2`, artId: `have_breakfast`, correctActivity: `Have breakfast`, correctOrder: `2`, correctTime: `6:30 AM`,
+    hint: `Milo is sitting at a table with morning food — "Have breakfast" comes after waking up (Step 2) at 6:30 AM.`
+  },
+  {
+    id: `ch3`, artId: `go_school`, correctActivity: `Go to school`, correctOrder: `3`, correctTime: `7:00 AM`,
+    hint: `Milo has a backpack walking to the school building — "Go to school" is Step 3 at 7:00 AM.`
+  },
+  {
+    id: `ch4`, artId: `go_bed`, correctActivity: `Go to bed`, correctOrder: `4`, correctTime: `9:00 PM`,
+    hint: `The moon and stars are out and Milo is asleep — "Go to bed" is Step 4 at 9:00 PM.`
+  }
+];
+
+const SPEAKING_STARTERS = [
+  `I wake up at...`,
+  `I brush my teeth at...`,
+  `I have breakfast at...`,
+  `I go to school at...`,
+  `I play in the...`
+];
+
+const DEMO_PEERS = [
+  { id: `DEMO-1`, name: `Dika (Demo Sample)`, grade: `Grade 4`, score: 88, maxScore: 100, accuracy: 92, completed: 7, isPeer: true },
+  { id: `DEMO-2`, name: `Milo (Demo Mascot)`, grade: `Grade 4`, score: 74, maxScore: 100, accuracy: 86, completed: 6, isPeer: true },
+  { id: `DEMO-3`, name: `Maya (Demo Sample)`, grade: `Grade 5`, score: 62, maxScore: 100, accuracy: 81, completed: 5, isPeer: true },
+  { id: `DEMO-4`, name: `Leo (Demo Sample)`, grade: `Grade 3`, score: 45, maxScore: 100, accuracy: 74, completed: 4, isPeer: true }
+];
+
+const ROUTINE_ACTION_WORDS = [
+  `wake`, `wakes`, `get`, `gets`, `make`, `makes`, `brush`, `brushes`,
+  `take`, `takes`, `have`, `has`, `eat`, `eats`, `go`, `goes`,
+  `study`, `studies`, `do`, `does`, `play`, `plays`, `watch`, `watches`,
+  `read`, `reads`, `help`, `helps`, `wash`, `washes`, `clean`, `cleans`,
+  `sleep`, `sleeps`, `rest`, `rests`, `walk`, `walks`, `come`, `comes`
+];
+
+/* =========================================================================
+   2. WRITING RUBRIC EVALUATOR (VALIDATES REAL ENGLISH SENTENCES)
+   ========================================================================= */
+function evaluateWritingSentence(text) {
+  const s = String(text || ``).trim();
+  if (!s) {
+    return { status: `empty`, valid: false, issues: [`Write a complete English sentence first.`] };
+  }
+  const issues = [];
+  const words = s.split(/\s+/).filter(Boolean);
+  const alphaOnly = s.replace(/[^a-zA-Z]/g, ``);
+  if (alphaOnly.length < 8 || /(.)\1{4,}/.test(s)) {
+    issues.push(`Use real English words instead of repeated letters or random characters.`);
+  }
+  if (!/^[A-Z]/.test(s)) {
+    issues.push(`Start with a capital letter (for example, "I wake up...").`);
+  }
+  if (!/\b(i|my|we|he|she|they)\b/i.test(s)) {
+    issues.push(`Include a clear subject (such as "I" or "My family").`);
+  }
+  const hasAction = words.some(w => ROUTINE_ACTION_WORDS.includes(w.toLowerCase().replace(/[^a-z]/g, ``)));
+  if (!hasAction) {
+    issues.push(`Include a daily routine verb (such as wake, brush, have, go, do, play, study, read, or sleep).`);
+  }
+  const hasTimeOrPlace = /\b(at|in|on|every|morning|afternoon|evening|night|o'clock|am|pm|school|home|bed|\d{1,2})\b/i.test(s);
+  if (!hasTimeOrPlace) {
+    issues.push(`Mention when or where you do the activity (e.g., "at 6:00 AM" or "in the afternoon").`);
+  }
+  if (words.length < 4) {
+    issues.push(`Write at least 4 words to form a complete sentence.`);
+  }
+  if (!/[.!?]$/.test(s)) {
+    issues.push(`End your sentence with punctuation (a period ".").`);
+  }
+  return {
+    status: issues.length === 0 ? `passed` : `needs_revision`,
+    valid: issues.length === 0,
+    issues
+  };
+}
+
+/* =========================================================================
+   3. STUDENT DATA MANAGEMENT, UNIQUE ID & PERSISTENCE
+   ========================================================================= */
+function generateStudentId() {
+  const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+  const num = String(Date.now()).slice(-4);
+  return `STU-${num}-${rand}`;
+}
+
+function createBlankProgress(studentId, name, grade) {
+  return {
+    studentId: studentId || generateStudentId(),
+    studentName: name || ``,
+    studentClass: grade || ``,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    currentActivity: 0,
+    vocabExplored: {},
+    vocabExamplesOpen: {},
+    vocabQuizAnswers: {},
+    vocabQuizChecked: false,
+    clockHour: 5,
+    clockMin: 0,
+    clockAnswers: {},
+    sequenceOrder: [...SEQUENCE_INITIAL],
+    sequenceChecked: false,
+    fillAnswers: {},
+    fillChecked: false,
+    fillSelectedWord: null,
+    readingAnswers: {},
+    readingChecked: false,
+    scrambleSelected: { sc1: [], sc2: [], sc3: [], sc4: [], sc5: [] },
+    scrambleChecked: false,
+    timeline: {
+      early_morning: { time: `5:00 AM`, activity: `Wake up` },
+      morning: { time: `7:00 AM`, activity: `Go to school` },
+      afternoon: { time: `3:00 PM`, activity: `Do my homework` },
+      evening: { time: `7:00 PM`, activity: `Have dinner` },
+      night: { time: `9:00 PM`, activity: `Go to bed` }
+    },
+    timelineSentences: [``, ``, ``, ``, ``],
+    timelineSaved: false,
+    challengeAnswers: {
+      ch1: { activity: ``, order: ``, time: `` },
+      ch2: { activity: ``, order: ``, time: `` },
+      ch3: { activity: ``, order: ``, time: `` },
+      ch4: { activity: ``, order: ``, time: `` }
+    },
+    challengeChecked: false,
+    challengeSentences: [``, ``, ``, ``, ``],
+    challengeCompleted: false,
+    teacherReviews: {
+      timelineStatus: `pending`, // pending | approved | revision
+      timelineOverridePts: null,
+      challengeStatus: `pending`,
+      challengeOverridePts: null,
+      teacherNote: ``
+    },
+    itemTracker: {},
+    mistakeLog: {}
+  };
+}
+
+function createDefaultState() {
+  return {
+    view: `welcome`,
+    activeStudentId: ``,
+    soundEnabled: true,
+    leaderboardSort: `score`,
+    leaderboardMode: `classroom`, // classroom | demo
+    leaderboardPrivacy: false,
+    teacherClassFilter: `all`,
+    teacherSearch: ``,
+    teacherSelectedId: ``,
+    pendingRestoreData: null,
+    profiles: {},
+    progress: createBlankProgress(``, ``, ``)
+  };
+}
+
+let appState = createDefaultState();
+let audioCtx = null;
+let saveStatusState = `Saved`; // Saved | Saving… | Unable to save
+let storageNotice = ``;
+
+function setSaveStatus(statusText, detailMsg) {
+  saveStatusState = statusText;
+  if (typeof detailMsg === `string`) storageNotice = detailMsg;
+  const badge = document.getElementById(`hdr-save-status`);
+  if (badge) {
+    badge.textContent = statusText;
+    badge.className = `badge ${statusText === `Saved` ? `positive` : statusText === `Saving…` ? `warning` : `error`}`;
+  }
+}
+
+function normalizeProgressObject(raw, fallbackId) {
+  const base = createBlankProgress(
+    raw && raw.studentId ? raw.studentId : (fallbackId || generateStudentId()),
+    raw && raw.studentName ? raw.studentName : ``,
+    raw && raw.studentClass ? raw.studentClass : ``
+  );
+  const merged = Object.assign(base, raw || {});
+  if (!merged.teacherReviews) merged.teacherReviews = base.teacherReviews;
+  if (!merged.itemTracker) merged.itemTracker = {};
+  if (!merged.mistakeLog) merged.mistakeLog = {};
+  if (!merged.scrambleSelected) merged.scrambleSelected = base.scrambleSelected;
+  if (!merged.challengeAnswers) merged.challengeAnswers = base.challengeAnswers;
+  if (!merged.timeline) merged.timeline = base.timeline;
+  if (!Array.isArray(merged.timelineSentences)) merged.timelineSentences = [``, ``, ``, ``, ``];
+  if (!Array.isArray(merged.challengeSentences)) merged.challengeSentences = [``, ``, ``, ``, ``];
+  if (!Array.isArray(merged.sequenceOrder) || merged.sequenceOrder.length !== 8) {
+    merged.sequenceOrder = [...SEQUENCE_INITIAL];
+  }
+  return merged;
+}
+
+function syncCurrentProfileRecord() {
+  if (!appState.progress || !appState.progress.studentName.trim() || !appState.progress.studentId) return;
+  appState.progress.updatedAt = new Date().toISOString();
+  appState.activeStudentId = appState.progress.studentId;
+  appState.profiles[appState.progress.studentId] = JSON.parse(JSON.stringify(appState.progress));
+}
+
+async function saveState() {
+  syncCurrentProfileRecord();
+  setSaveStatus(`Saving…`);
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+      setSaveStatus(`Saved`, ``);
+    } else {
+      setSaveStatus(`Memory Only`, `Host persistence API unavailable in this preview; use JSON Backup to save records to a file.`);
+    }
+  } catch (e) {
+    setSaveStatus(`Unable to save`, `Storage failed (${e && e.message ? e.message : `quota or sandbox error`}). Please export a JSON Backup so you do not lose classroom data!`);
+  }
+}
+
+async function loadState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign(createDefaultState(), saved);
+        if (!appState.profiles || typeof appState.profiles !== `object`) appState.profiles = {};
+        const migrated = {};
+        Object.keys(appState.profiles).forEach(k => {
+          const prof = normalizeProgressObject(appState.profiles[k], k);
+          migrated[prof.studentId] = prof;
+        });
+        appState.profiles = migrated;
+        if (appState.activeStudentId && appState.profiles[appState.activeStudentId]) {
+          appState.progress = normalizeProgressObject(appState.profiles[appState.activeStudentId], appState.activeStudentId);
+        } else if (appState.progress && appState.progress.studentName) {
+          appState.progress = normalizeProgressObject(appState.progress, appState.progress.studentId);
+          appState.activeStudentId = appState.progress.studentId;
+          appState.profiles[appState.progress.studentId] = JSON.parse(JSON.stringify(appState.progress));
+        } else {
+          appState.progress = createBlankProgress(``, ``, ``);
+        }
+        setSaveStatus(`Saved`, ``);
+      }
+    } else {
+      setSaveStatus(`Memory Only`, `Running without host persistence API. Export JSON Backup to keep student records.`);
+    }
+  } catch (e) {
+    setSaveStatus(`Load Error`, `Could not restore saved state. Starting cleanly; you can restore from a JSON Backup.`);
+  }
+}
+
+/* =========================================================================
+   4. WEB AUDIO FEEDBACK & TEXT-TO-SPEECH
+   ========================================================================= */
+function playChime(type) {
+  if (!appState.soundEnabled) return;
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === `suspended`) audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const notes = type === `success`
+      ? [523.25, 659.25, 783.99]
+      : type === `error`
+      ? [329.63, 277.18]
+      : [587.33];
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = `sine`;
+      osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+      gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+      gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.09 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.24);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.09);
+      osc.stop(now + idx * 0.09 + 0.25);
+    });
+  } catch (e) {}
+}
+
+function speakText(text) {
+  if (!appState.soundEnabled) return;
+  playChime(`tap`);
+  try {
+    if (`speechSynthesis` in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = `en-US`;
+      utter.rate = 0.92;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  appState.soundEnabled = !appState.soundEnabled;
+  const lbl = document.getElementById(`sound-toggle-label`);
+  if (lbl) lbl.textContent = appState.soundEnabled ? `Sound On` : `Muted`;
+  saveState();
+}
+
+/* =========================================================================
+   5. BESPOKE CARTOON SVG ILLUSTRATIONS ("Milo")
+   ========================================================================= */
+function renderMiloHead(cx, cy, expression) {
+  const smile = expression === `sleep`
+    ? `<path d="M ${cx - 5} ${cy + 8} Q ${cx} ${cy + 11} ${cx + 5} ${cy + 8}" stroke="var(--illus-ink)" stroke-width="2" fill="none" stroke-linecap="round"/>`
+    : expression === `open`
+    ? `<ellipse cx="${cx}" cy="${cy + 9}" rx="5" ry="4" fill="var(--primary)"/>`
+    : `<path d="M ${cx - 6} ${cy + 7} Q ${cx} ${cy + 13} ${cx + 6} ${cy + 7}" stroke="var(--illus-ink)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const eyes = expression === `sleep`
+    ? `<path d="M ${cx - 9} ${cy - 1} Q ${cx - 6} ${cy + 2} ${cx - 3} ${cy - 1}" stroke="var(--illus-ink)" stroke-width="2" fill="none" stroke-linecap="round"/>
+       <path d="M ${cx + 3} ${cy - 1} Q ${cx + 6} ${cy + 2} ${cx + 9} ${cy - 1}" stroke="var(--illus-ink)" stroke-width="2" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="${cx - 6}" cy="${cy - 1}" r="2.5" fill="var(--illus-ink)"/>
+       <circle cx="${cx + 6}" cy="${cy - 1}" r="2.5" fill="var(--illus-ink)"/>
+       <circle cx="${cx - 5.2}" cy="${cy - 1.8}" r="0.8" fill="var(--illus-white)"/>
+       <circle cx="${cx + 6.8}" cy="${cy - 1.8}" r="0.8" fill="var(--illus-white)"/>`;
+
+  return `
+    <circle cx="${cx}" cy="${cy - 4}" r="19" fill="var(--illus-hair)"/>
+    <circle cx="${cx}" cy="${cy}" r="16" fill="var(--illus-skin)"/>
+    <path d="M ${cx - 16} ${cy - 4} Q ${cx - 8} ${cy - 18} ${cx + 2} ${cy - 14} Q ${cx + 12} ${cy - 18} ${cx + 16} ${cy - 4} Q ${cx + 8} ${cy - 10} ${cx} ${cy - 8} Q ${cx - 9} ${cy - 10} ${cx - 16} ${cy - 4} Z" fill="var(--illus-hair)"/>
+    <circle cx="${cx - 10}" cy="${cy + 4}" r="3" fill="var(--illus-cheek)" opacity="0.75"/>
+    <circle cx="${cx + 10}" cy="${cy + 4}" r="3" fill="var(--illus-cheek)" opacity="0.75"/>
+    ${eyes}
+    ${smile}
+  `;
+}
+
+function renderSceneSVG(activityId) {
+  let bg = `var(--illus-sky-morning)`;
+  let scene = ``;
+  switch (activityId) {
+    case `wake_up`:
+      bg = `var(--illus-sky-morning)`;
+      scene = `<circle cx="130" cy="24" r="14" fill="var(--illus-sun)"/>
+        <rect x="20" y="75" width="120" height="32" rx="10" fill="var(--illus-wood)"/>
+        <rect x="26" y="70" width="108" height="22" rx="8" fill="var(--illus-pajama)"/>
+        <rect x="28" y="64" width="32" height="14" rx="6" fill="var(--illus-white)"/>
+        <path d="M 62 66 L 50 48 M 98 66 L 110 48" stroke="var(--illus-skin)" stroke-width="6" stroke-linecap="round"/>
+        ${renderMiloHead(80, 52, `open`)}`;
+      break;
+    case `make_bed`:
+      bg = `var(--illus-sky-morning)`;
+      scene = `<rect x="20" y="68" width="120" height="36" rx="10" fill="var(--illus-wood)"/>
+        <rect x="26" y="60" width="108" height="24" rx="8" fill="var(--secondary)"/>
+        <rect x="30" y="54" width="30" height="12" rx="5" fill="var(--illus-white)"/>
+        <rect x="108" y="54" width="24" height="28" rx="8" fill="var(--illus-shirt)"/>
+        ${renderMiloHead(118, 42, `happy`)}`;
+      break;
+    case `brush_teeth`:
+      bg = `var(--illus-sky-afternoon)`;
+      scene = `<rect x="22" y="20" width="52" height="44" rx="10" fill="var(--illus-white)" stroke="var(--tertiary)" stroke-width="3"/>
+        <rect x="64" y="80" width="36" height="32" rx="10" fill="var(--illus-shirt)"/>
+        ${renderMiloHead(82, 56, `open`)}
+        <rect x="82" y="64" width="34" height="5" rx="2.5" fill="var(--tertiary)"/>
+        <circle cx="80" cy="65" r="5" fill="var(--illus-white)"/>
+        <circle cx="88" cy="63" r="4" fill="var(--illus-bubble)"/>`;
+      break;
+    case `take_shower`:
+      bg = `var(--illus-sky-afternoon)`;
+      scene = `<path d="M 118 18 L 118 30 L 106 38" stroke="var(--outline)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <line x1="102" y1="42" x2="98" y2="54" stroke="var(--illus-water)" stroke-width="2" stroke-dasharray="3 3"/>
+        <line x1="108" y1="42" x2="108" y2="56" stroke="var(--illus-water)" stroke-width="2" stroke-dasharray="3 3"/>
+        <rect x="24" y="72" width="112" height="34" rx="16" fill="var(--illus-white)" stroke="var(--tertiary)" stroke-width="3"/>
+        ${renderMiloHead(76, 54, `happy`)}
+        <circle cx="48" cy="68" r="9" fill="var(--illus-bubble)"/>
+        <circle cx="60" cy="70" r="7" fill="var(--illus-white)"/>
+        <circle cx="104" cy="68" r="8" fill="var(--illus-bubble)"/>`;
+      break;
+    case `get_dressed`:
+      bg = `var(--illus-sky-morning)`;
+      scene = `<rect x="58" y="68" width="44" height="38" rx="12" fill="var(--illus-shirt)"/>
+        <path d="M 58 72 L 42 86 M 102 72 L 118 86" stroke="var(--illus-shirt)" stroke-width="10" stroke-linecap="round"/>
+        <rect x="114" y="42" width="26" height="26" rx="6" fill="var(--tertiary)"/>
+        ${renderMiloHead(80, 48, `happy`)}`;
+      break;
+    case `have_breakfast`:
+      bg = `var(--illus-sky-morning)`;
+      scene = `<rect x="16" y="76" width="128" height="36" rx="8" fill="var(--illus-wood)"/>
+        <rect x="64" y="54" width="32" height="24" rx="8" fill="var(--illus-shirt)"/>
+        ${renderMiloHead(80, 38, `happy`)}
+        <ellipse cx="80" cy="84" rx="22" ry="9" fill="var(--illus-white)"/>
+        <circle cx="76" cy="82" r="4" fill="var(--illus-sun)"/>
+        <circle cx="85" cy="82" r="4" fill="var(--primary)"/>
+        <rect x="110" y="72" width="12" height="16" rx="3" fill="var(--illus-white)"/>`;
+      break;
+    case `have_lunch`:
+      bg = `var(--illus-sky-afternoon)`;
+      scene = `<circle cx="28" cy="24" r="12" fill="var(--illus-sun)"/>
+        <rect x="16" y="78" width="128" height="34" rx="8" fill="var(--illus-wood)"/>
+        <rect x="64" y="56" width="32" height="24" rx="8" fill="var(--secondary)"/>
+        ${renderMiloHead(80, 38, `happy`)}
+        <ellipse cx="80" cy="86" rx="22" ry="8" fill="var(--illus-white)"/>
+        <circle cx="80" cy="85" r="6" fill="var(--illus-grass)"/>`;
+      break;
+    case `have_dinner`:
+      bg = `var(--illus-sky-night)`;
+      scene = `<circle cx="130" cy="24" r="10" fill="var(--illus-moon)"/>
+        <circle cx="28" cy="22" r="2.5" fill="var(--illus-moon)"/>
+        <circle cx="44" cy="34" r="2" fill="var(--illus-moon)"/>
+        <rect x="16" y="78" width="128" height="34" rx="8" fill="var(--illus-wood)"/>
+        <rect x="64" y="56" width="32" height="24" rx="8" fill="var(--illus-shirt)"/>
+        ${renderMiloHead(80, 38, `happy`)}
+        <ellipse cx="80" cy="86" rx="22" ry="8" fill="var(--illus-white)"/>
+        <circle cx="75" cy="85" r="4" fill="var(--illus-sun)"/>
+        <circle cx="85" cy="85" r="4" fill="var(--illus-grass)"/>`;
+      break;
+    case `go_school`:
+      bg = `var(--illus-sky-morning)`;
+      scene = `<rect x="0" y="88" width="160" height="32" fill="var(--illus-grass)"/>
+        <rect x="104" y="36" width="44" height="54" rx="6" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="2"/>
+        <polygon points="100,38 126,18 152,38" fill="var(--primary)"/>
+        <rect x="38" y="64" width="24" height="26" rx="8" fill="var(--secondary)"/>
+        <rect x="52" y="62" width="26" height="30" rx="8" fill="var(--illus-shirt)"/>
+        ${renderMiloHead(65, 44, `happy`)}`;
+      break;
+    case `study`:
+    case `do_homework`:
+      bg = `var(--illus-sky-afternoon)`;
+      scene = `<rect x="20" y="76" width="120" height="34" rx="8" fill="var(--illus-wood)"/>
+        <rect x="64" y="56" width="32" height="22" rx="8" fill="var(--tertiary)"/>
+        ${renderMiloHead(80, 38, `happy`)}
+        <rect x="54" y="74" width="52" height="16" rx="3" fill="var(--illus-white)" stroke="var(--secondary)" stroke-width="2"/>
+        <line x1="80" y1="74" x2="80" y2="90" stroke="var(--secondary)" stroke-width="2"/>
+        <line x1="112" y1="70" x2="122" y2="82" stroke="var(--illus-sun)" stroke-width="4" stroke-linecap="round"/>`;
+      break;
+    case `play_friends`:
+      bg = `var(--illus-sky-afternoon)`;
+      scene = `<circle cx="28" cy="24" r="12" fill="var(--illus-sun)"/>
+        <rect x="0" y="86" width="160" height="34" fill="var(--illus-grass)"/>
+        <rect x="44" y="62" width="26" height="28" rx="8" fill="var(--illus-shirt)"/>
+        ${renderMiloHead(57, 44, `happy`)}
+        <circle cx="110" cy="84" r="13" fill="var(--illus-white)" stroke="var(--illus-ink)" stroke-width="2.5"/>
+        <circle cx="110" cy="84" r="5" fill="var(--primary)"/>`;
+      break;
+    case `watch_tv`:
+      bg = `var(--surface-container)`;
+      scene = `<rect x="34" y="22" width="92" height="54" rx="10" fill="var(--illus-ink)"/>
+        <rect x="40" y="28" width="80" height="42" rx="6" fill="var(--tertiary)"/>
+        <circle cx="80" cy="49" r="10" fill="var(--illus-sun)"/>
+        <rect x="52" y="82" width="56" height="26" rx="10" fill="var(--secondary)"/>
+        ${renderMiloHead(80, 72, `happy`)}`;
+      break;
+    case `read_book`:
+      bg = `var(--illus-sky-afternoon)`;
+      scene = `<rect x="64" y="56" width="32" height="32" rx="8" fill="var(--secondary)"/>
+        ${renderMiloHead(80, 40, `happy`)}
+        <polygon points="48,70 80,76 80,98 48,92" fill="var(--illus-white)" stroke="var(--primary)" stroke-width="2.5"/>
+        <polygon points="112,70 80,76 80,98 112,92" fill="var(--illus-white)" stroke="var(--primary)" stroke-width="2.5"/>`;
+      break;
+    case `help_parents`:
+    case `wash_dishes`:
+    case `clean_room`:
+      bg = `var(--illus-sky-morning)`;
+      scene = `<rect x="26" y="76" width="108" height="32" rx="8" fill="var(--tertiary-container)"/>
+        <rect x="64" y="56" width="32" height="24" rx="8" fill="var(--positive)"/>
+        ${renderMiloHead(80, 40, `happy`)}
+        <circle cx="54" cy="80" r="11" fill="var(--illus-white)" stroke="var(--tertiary)" stroke-width="2.5"/>
+        <circle cx="106" cy="76" r="7" fill="var(--illus-bubble)"/>`;
+      break;
+    case `go_bed`:
+    default:
+      bg = `var(--illus-sky-night)`;
+      scene = `<circle cx="128" cy="24" r="11" fill="var(--illus-moon)"/>
+        <circle cx="30" cy="24" r="2.5" fill="var(--illus-moon)"/>
+        <circle cx="48" cy="18" r="2" fill="var(--illus-moon)"/>
+        <rect x="20" y="76" width="120" height="30" rx="10" fill="var(--illus-wood)"/>
+        <rect x="26" y="70" width="108" height="22" rx="8" fill="var(--illus-pajama)"/>
+        <rect x="28" y="64" width="32" height="14" rx="6" fill="var(--illus-white)"/>
+        ${renderMiloHead(76, 54, `sleep`)}
+        <text x="102" y="42" fill="var(--illus-moon)" font-weight="900" font-size="14">Z z</text>`;
+      break;
+  }
+  return `<svg viewBox="0 0 160 120" width="100%" height="100%" aria-hidden="true">
+    <rect x="0" y="0" width="160" height="120" rx="14" fill="${bg}"/>
+    ${scene}
+  </svg>`;
+}
+
+function renderAnalogClockSVG(hour, min, size) {
+  const w = size || 210;
+  const minAngle = min * 6;
+  const hourAngle = ((hour % 12) + min / 60) * 30;
+  let ticks = ``;
+  let nums = ``;
+  for (let i = 1; i <= 12; i++) {
+    const rad = (i * 30 - 90) * Math.PI / 180;
+    const nx = 100 + Math.cos(rad) * 68;
+    const ny = 100 + Math.sin(rad) * 68 + 5;
+    const tx1 = 100 + Math.cos(rad) * 84;
+    const ty1 = 100 + Math.sin(rad) * 84;
+    const tx2 = 100 + Math.cos(rad) * 90;
+    const ty2 = 100 + Math.sin(rad) * 90;
+    ticks += `<line x1="${tx1}" y1="${ty1}" x2="${tx2}" y2="${ty2}" stroke="var(--outline)" stroke-width="3" stroke-linecap="round"/>`;
+    nums += `<text x="${nx}" y="${ny}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-surface)">${i}</text>`;
+  }
+  return `<svg viewBox="0 0 200 200" width="${w}" height="${w}" aria-label="Analog clock showing ${hour}:${min === 0 ? `00` : min}">
+    <circle cx="100" cy="100" r="94" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="6"/>
+    ${ticks}
+    ${nums}
+    <g transform="rotate(${hourAngle} 100 100)">
+      <line x1="100" y1="100" x2="100" y2="54" stroke="var(--on-surface)" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(${minAngle} 100 100)">
+      <line x1="100" y1="100" x2="100" y2="34" stroke="var(--tertiary)" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <circle cx="100" cy="100" r="7" fill="var(--primary)"/>
+  </svg>`;
+}
+
+/* =========================================================================
+   6. ASSESSMENT ENGINE (NO DUPLICATE POINTS, FULL METRICS BREAKDOWN)
+   ========================================================================= */
+function trackItemAttempt(itemKey, isCorrect, summaryText, newAnswerValue) {
+  if (!appState.progress.itemTracker) appState.progress.itemTracker = {};
+  const prev = appState.progress.itemTracker[itemKey];
+  const serializedNew = JSON.stringify(newAnswerValue);
+
+  if (prev && prev.lastSerialized === serializedNew) {
+    return;
+  }
+
+  if (!prev) {
+    appState.progress.itemTracker[itemKey] = {
+      firstAttemptCorrect: isCorrect,
+      attempts: 1,
+      currentCorrect: isCorrect,
+      lastSerialized: serializedNew
+    };
+  } else {
+    prev.attempts += 1;
+    prev.currentCorrect = isCorrect;
+    prev.lastSerialized = serializedNew;
+  }
+
+  if (!appState.progress.mistakeLog) appState.progress.mistakeLog = {};
+  if (!isCorrect) {
+    appState.progress.mistakeLog[itemKey] = { summary: summaryText, resolved: false };
+  } else if (appState.progress.mistakeLog[itemKey]) {
+    appState.progress.mistakeLog[itemKey].resolved = true;
+  }
+}
+
+function computeMetricsFor(prog) {
+  const p = prog || appState.progress;
+  const breakdown = [];
+  let earnedPoints = 0;
+  let totalCorrectItems = 0;
+  let totalIncorrectItems = 0;
+  let totalAttemptedItems = 0;
+  let totalGradableItems = 0;
+  let completedCount = 0;
+
+  // Activity 1: Vocabulary Quick Check (5 items * 2 pts = 10 pts)
+  let a1Right = 0, a1Wrong = 0, a1Att = 0;
+  VOCAB_QUIZ.forEach(q => {
+    const ans = p.vocabQuizAnswers && p.vocabQuizAnswers[q.id];
+    if (ans) {
+      a1Att++;
+      if (ans === q.answer) a1Right++;
+      else a1Wrong++;
+    }
+  });
+  const a1Pts = a1Right * 2;
+  const a1Status = a1Att === 0 ? `Not Started` : (a1Att === VOCAB_QUIZ.length ? `Completed` : `In Progress`);
+  if (a1Status === `Completed`) completedCount++;
+  earnedPoints += a1Pts;
+  totalCorrectItems += a1Right;
+  totalIncorrectItems += a1Wrong;
+  totalAttemptedItems += a1Att;
+  totalGradableItems += VOCAB_QUIZ.length;
+  breakdown.push({
+    idx: 0, name: `Activity 1: Daily Vocabulary`, status: a1Status, done: a1Status === `Completed`,
+    pts: a1Pts, max: 10, correct: a1Right, incorrect: a1Wrong, attempted: a1Att,
+    unanswered: VOCAB_QUIZ.length - a1Att, total: VOCAB_QUIZ.length,
+    accuracy: a1Att > 0 ? Math.round((a1Right / a1Att) * 100) : 0,
+    scoreText: `${a1Right}/${VOCAB_QUIZ.length} quiz correct (${Object.keys(p.vocabExplored || {}).length}/18 cards explored)`
+  });
+
+  // Activity 2: Time & Clock (5 items * 2 pts = 10 pts)
+  let a2Right = 0, a2Wrong = 0, a2Att = 0;
+  CLOCK_QUIZ.forEach(q => {
+    const ans = p.clockAnswers && p.clockAnswers[q.id];
+    if (ans) {
+      a2Att++;
+      if (ans === q.answer) a2Right++;
+      else a2Wrong++;
+    }
+  });
+  const a2Pts = a2Right * 2;
+  const a2Status = a2Att === 0 ? `Not Started` : (a2Att === CLOCK_QUIZ.length ? `Completed` : `In Progress`);
+  if (a2Status === `Completed`) completedCount++;
+  earnedPoints += a2Pts;
+  totalCorrectItems += a2Right;
+  totalIncorrectItems += a2Wrong;
+  totalAttemptedItems += a2Att;
+  totalGradableItems += CLOCK_QUIZ.length;
+  breakdown.push({
+    idx: 1, name: `Activity 2: What Time Is It?`, status: a2Status, done: a2Status === `Completed`,
+    pts: a2Pts, max: 10, correct: a2Right, incorrect: a2Wrong, attempted: a2Att,
+    unanswered: CLOCK_QUIZ.length - a2Att, total: CLOCK_QUIZ.length,
+    accuracy: a2Att > 0 ? Math.round((a2Right / a2Att) * 100) : 0,
+    scoreText: `${a2Right}/${CLOCK_QUIZ.length} clock questions correct`
+  });
+
+  // Activity 3: Routine Sequence (8 steps * 1 pt = 8 pts, scored when checked)
+  let a3Right = 0;
+  (p.sequenceOrder || []).forEach((id, idx) => {
+    if (SEQUENCE_CORRECT[idx] && SEQUENCE_CORRECT[idx].id === id) a3Right++;
+  });
+  const a3Checked = Boolean(p.sequenceChecked);
+  const a3Att = a3Checked ? 8 : 0;
+  const a3Wrong = a3Checked ? (8 - a3Right) : 0;
+  const a3Pts = a3Checked ? a3Right : 0;
+  const a3Status = a3Checked ? `Completed` : `Not Started`;
+  if (a3Checked) completedCount++;
+  earnedPoints += a3Pts;
+  totalCorrectItems += a3Checked ? a3Right : 0;
+  totalIncorrectItems += a3Wrong;
+  totalAttemptedItems += a3Att;
+  totalGradableItems += 8;
+  breakdown.push({
+    idx: 2, name: `Activity 3: Order the Routine`, status: a3Status, done: a3Checked,
+    pts: a3Pts, max: 8, correct: a3Checked ? a3Right : 0, incorrect: a3Wrong, attempted: a3Att,
+    unanswered: 8 - a3Att, total: 8,
+    accuracy: a3Checked ? Math.round((a3Right / 8) * 100) : 0,
+    scoreText: a3Checked ? `${a3Right}/8 steps in right order` : `Not checked yet`
+  });
+
+  // Activity 4: Fill in the Blanks (6 items * 2 pts = 12 pts)
+  let a4Right = 0, a4Wrong = 0, a4Att = 0;
+  FILL_BLANKS.forEach(b => {
+    const ans = p.fillAnswers && p.fillAnswers[b.id];
+    if (ans) {
+      a4Att++;
+      if (ans === b.answer) a4Right++;
+      else a4Wrong++;
+    }
+  });
+  const a4Pts = a4Right * 2;
+  const a4Status = a4Att === 0 ? `Not Started` : (a4Att === FILL_BLANKS.length && p.fillChecked ? `Completed` : `In Progress`);
+  if (a4Status === `Completed`) completedCount++;
+  earnedPoints += a4Pts;
+  totalCorrectItems += a4Right;
+  totalIncorrectItems += a4Wrong;
+  totalAttemptedItems += a4Att;
+  totalGradableItems += FILL_BLANKS.length;
+  breakdown.push({
+    idx: 3, name: `Activity 4: Complete the Sentences`, status: a4Status, done: a4Status === `Completed`,
+    pts: a4Pts, max: 12, correct: a4Right, incorrect: a4Wrong, attempted: a4Att,
+    unanswered: FILL_BLANKS.length - a4Att, total: FILL_BLANKS.length,
+    accuracy: a4Att > 0 ? Math.round((a4Right / a4Att) * 100) : 0,
+    scoreText: `${a4Right}/${FILL_BLANKS.length} blanks correct`
+  });
+
+  // Activity 5: Reading Comprehension (5 items * 2 pts = 10 pts)
+  let a5Right = 0, a5Wrong = 0, a5Att = 0;
+  READING_QUESTIONS.forEach(q => {
+    const ans = p.readingAnswers && p.readingAnswers[q.id];
+    if (ans) {
+      a5Att++;
+      if (ans === q.answer) a5Right++;
+      else a5Wrong++;
+    }
+  });
+  const a5Pts = a5Right * 2;
+  const a5Status = a5Att === 0 ? `Not Started` : (a5Att === READING_QUESTIONS.length ? `Completed` : `In Progress`);
+  if (a5Status === `Completed`) completedCount++;
+  earnedPoints += a5Pts;
+  totalCorrectItems += a5Right;
+  totalIncorrectItems += a5Wrong;
+  totalAttemptedItems += a5Att;
+  totalGradableItems += READING_QUESTIONS.length;
+  breakdown.push({
+    idx: 4, name: `Activity 5: Reading — Dika's Day`, status: a5Status, done: a5Status === `Completed`,
+    pts: a5Pts, max: 10, correct: a5Right, incorrect: a5Wrong, attempted: a5Att,
+    unanswered: READING_QUESTIONS.length - a5Att, total: READING_QUESTIONS.length,
+    accuracy: a5Att > 0 ? Math.round((a5Right / a5Att) * 100) : 0,
+    scoreText: `${a5Right}/${READING_QUESTIONS.length} comprehension answers correct`
+  });
+
+  // Activity 6: Sentence Builder (5 sentences * 2 pts = 10 pts, scored when checked)
+  let a6Right = 0, a6Wrong = 0, a6Att = 0;
+  SCRAMBLE_ITEMS.forEach(sc => {
+    const sel = (p.scrambleSelected && p.scrambleSelected[sc.id]) || [];
+    if (p.scrambleChecked) {
+      a6Att++;
+      const built = sel.map(idx => sc.words[idx]).join(` `);
+      if (built === sc.answer) a6Right++;
+      else a6Wrong++;
+    } else if (sel.length > 0) {
+      a6Att++;
+    }
+  });
+  const a6Pts = p.scrambleChecked ? a6Right * 2 : 0;
+  const a6Status = p.scrambleChecked ? `Completed` : (a6Att > 0 ? `In Progress` : `Not Started`);
+  if (a6Status === `Completed`) completedCount++;
+  earnedPoints += a6Pts;
+  totalCorrectItems += p.scrambleChecked ? a6Right : 0;
+  totalIncorrectItems += a6Wrong;
+  totalAttemptedItems += p.scrambleChecked ? SCRAMBLE_ITEMS.length : 0;
+  totalGradableItems += SCRAMBLE_ITEMS.length;
+  breakdown.push({
+    idx: 5, name: `Activity 6: Sentence Builder`, status: a6Status, done: a6Status === `Completed`,
+    pts: a6Pts, max: 10, correct: p.scrambleChecked ? a6Right : 0, incorrect: a6Wrong,
+    attempted: p.scrambleChecked ? SCRAMBLE_ITEMS.length : 0,
+    unanswered: p.scrambleChecked ? 0 : SCRAMBLE_ITEMS.length, total: SCRAMBLE_ITEMS.length,
+    accuracy: p.scrambleChecked ? Math.round((a6Right / SCRAMBLE_ITEMS.length) * 100) : 0,
+    scoreText: p.scrambleChecked ? `${a6Right}/5 sentences correct` : `Not checked yet`
+  });
+
+  // Activity 7: Timeline Writing (5 rubric-checked sentences * 2 pts = 10 pts, or teacher override)
+  let a7Right = 0, a7Wrong = 0, a7Att = 0;
+  (p.timelineSentences || []).forEach(s => {
+    if (String(s || ``).trim().length > 0) {
+      a7Att++;
+      if (evaluateWritingSentence(s).valid) a7Right++;
+      else a7Wrong++;
+    }
+  });
+  const tr = p.teacherReviews || {};
+  const a7Pts = typeof tr.timelineOverridePts === `number` ? Math.max(0, Math.min(10, tr.timelineOverridePts)) : (p.timelineSaved ? a7Right * 2 : 0);
+  const a7Status = p.timelineSaved && a7Att === 5 ? `Completed` : (a7Att > 0 ? `In Progress` : `Not Started`);
+  if (a7Status === `Completed`) completedCount++;
+  earnedPoints += a7Pts;
+  totalCorrectItems += p.timelineSaved ? a7Right : 0;
+  totalIncorrectItems += p.timelineSaved ? a7Wrong : 0;
+  totalAttemptedItems += p.timelineSaved ? a7Att : 0;
+  totalGradableItems += 5;
+  breakdown.push({
+    idx: 6, name: `Activity 7: My Routine Timeline`, status: a7Status, done: a7Status === `Completed`,
+    pts: a7Pts, max: 10, correct: p.timelineSaved ? a7Right : 0, incorrect: p.timelineSaved ? a7Wrong : 0,
+    attempted: p.timelineSaved ? a7Att : 0, unanswered: 5 - (p.timelineSaved ? a7Att : 0), total: 5,
+    accuracy: p.timelineSaved && a7Att > 0 ? Math.round((a7Right / a7Att) * 100) : 0,
+    scoreText: p.timelineSaved ? `${a7Right}/5 rubric-valid sentences (${tr.timelineStatus || `pending`})` : `${a7Att}/5 drafted (not checked)`
+  });
+
+  // Activity 8: Final Challenge (4 pics * [Act 2 + Ord 1 + Time 2 = 5] = 20 pts + 5 rubric sentences * 2 = 10 pts = 30 pts)
+  let chMatchPts = 0, chRightItems = 0, chWrongItems = 0, chAttItems = 0;
+  CHALLENGE_STEPS.forEach(s => {
+    const a = (p.challengeAnswers && p.challengeAnswers[s.id]) || {};
+    if (p.challengeChecked) {
+      chAttItems += 3;
+      if (a.activity === s.correctActivity) { chMatchPts += 2; chRightItems++; } else chWrongItems++;
+      if (a.order === s.correctOrder) { chMatchPts += 1; chRightItems++; } else chWrongItems++;
+      if (a.time === s.correctTime) { chMatchPts += 2; chRightItems++; } else chWrongItems++;
+    }
+  });
+  let chSentRight = 0, chSentWrong = 0, chSentAtt = 0;
+  (p.challengeSentences || []).forEach(s => {
+    if (String(s || ``).trim().length > 0) {
+      chSentAtt++;
+      if (evaluateWritingSentence(s).valid) chSentRight++;
+      else chSentWrong++;
+    }
+  });
+  const chSentChecked = Boolean(p.challengeCompleted || p.challengeChecked);
+  const chSentPts = typeof tr.challengeOverridePts === `number`
+    ? Math.max(0, Math.min(10, tr.challengeOverridePts))
+    : (chSentChecked ? chSentRight * 2 : 0);
+  const a8Pts = chMatchPts + chSentPts;
+  const a8Att = chAttItems + (chSentChecked ? chSentAtt : 0);
+  const a8Right = chRightItems + (chSentChecked ? chSentRight : 0);
+  const a8Wrong = chWrongItems + (chSentChecked ? chSentWrong : 0);
+  const a8Total = 12 + 5;
+  const a8Status = (p.challengeChecked && chSentAtt === 5) ? `Completed` : ((p.challengeChecked || chSentAtt > 0) ? `In Progress` : `Not Started`);
+  if (a8Status === `Completed`) completedCount++;
+  earnedPoints += a8Pts;
+  totalCorrectItems += a8Right;
+  totalIncorrectItems += a8Wrong;
+  totalAttemptedItems += a8Att;
+  totalGradableItems += a8Total;
+  breakdown.push({
+    idx: 7, name: `Activity 8: Final Challenge`, status: a8Status, done: a8Status === `Completed`,
+    pts: a8Pts, max: 30, correct: a8Right, incorrect: a8Wrong, attempted: a8Att,
+    unanswered: a8Total - a8Att, total: a8Total,
+    accuracy: a8Att > 0 ? Math.round((a8Right / a8Att) * 100) : 0,
+    scoreText: p.challengeChecked ? `${chRightItems}/12 matches + ${chSentRight}/5 rubric sentences` : `Not checked yet`
+  });
+
+  // First-attempt accuracy vs current accuracy
+  const trackerEntries = Object.values(p.itemTracker || {});
+  const firstAttemptCount = trackerEntries.length;
+  const firstAttemptRight = trackerEntries.filter(t => t.firstAttemptCorrect).length;
+  const firstAttemptAccuracy = firstAttemptCount > 0 ? Math.round((firstAttemptRight / firstAttemptCount) * 100) : 0;
+
+  const progressPct = Math.round((completedCount / ACTIVITIES.length) * 100);
+  const scorePct = Math.round((earnedPoints / MAX_TOTAL_SCORE) * 100);
+  const accuracyPct = totalAttemptedItems > 0 ? Math.round((totalCorrectItems / totalAttemptedItems) * 100) : 0;
+
+  return {
+    totalActivities: ACTIVITIES.length,
+    completedCount,
+    earnedPoints,
+    maxPoints: MAX_TOTAL_SCORE,
+    progressPct,
+    scorePct,
+    accuracyPct,
+    firstAttemptAccuracy,
+    totalCorrectItems,
+    totalIncorrectItems,
+    totalAttemptedItems,
+    totalUnansweredItems: Math.max(0, totalGradableItems - totalAttemptedItems),
+    totalGradableItems,
+    breakdown
+  };
+}
+
+function buildLeaderboardEntries(includeDemo) {
+  const entries = [];
+  const activeId = appState.progress && appState.progress.studentId;
+  Object.keys(appState.profiles || {}).forEach(id => {
+    const prof = appState.profiles[id];
+    if (!prof || !prof.studentName) return;
+    const m = computeMetricsFor(prof);
+    entries.push({
+      id: prof.studentId,
+      name: prof.studentName,
+      grade: prof.studentClass || `Elementary`,
+      score: m.earnedPoints,
+      maxScore: m.maxPoints,
+      accuracy: m.accuracyPct,
+      completed: m.completedCount,
+      isCurrent: prof.studentId === activeId,
+      isPeer: false
+    });
+  });
+
+  if (activeId && appState.progress.studentName && !entries.some(e => e.id === activeId)) {
+    const m = computeMetricsFor(appState.progress);
+    entries.push({
+      id: activeId,
+      name: appState.progress.studentName,
+      grade: appState.progress.studentClass || `Elementary`,
+      score: m.earnedPoints,
+      maxScore: m.maxPoints,
+      accuracy: m.accuracyPct,
+      completed: m.completedCount,
+      isCurrent: true,
+      isPeer: false
+    });
+  }
+
+  if (includeDemo) {
+    DEMO_PEERS.forEach(peer => entries.push(Object.assign({}, peer)));
+  }
+
+  // Sort & assign fair tied ranks (1, 1, 3)
+  const sortKey = appState.leaderboardSort || `score`;
+  entries.sort((a, b) => {
+    if (sortKey === `accuracy`) return b.accuracy - a.accuracy || b.score - a.score;
+    if (sortKey === `completed`) return b.completed - a.completed || b.score - a.score;
+    return b.score - a.score || b.accuracy - a.accuracy || b.completed - a.completed;
+  });
+
+  let currentRank = 1;
+  entries.forEach((e, idx) => {
+    if (idx > 0) {
+      const prev = entries[idx - 1];
+      const sameTie = sortKey === `accuracy`
+        ? (e.accuracy === prev.accuracy && e.score === prev.score)
+        : sortKey === `completed`
+        ? (e.completed === prev.completed && e.score === prev.score)
+        : (e.score === prev.score && e.accuracy === prev.accuracy);
+      if (!sameTie) currentRank = idx + 1;
+    }
+    e.rank = currentRank;
+  });
+  return entries;
+}
+
+function getCurrentUserRank() {
+  const entries = buildLeaderboardEntries(appState.leaderboardMode === `demo`);
+  const found = entries.find(e => e.isCurrent);
+  return found ? found.rank : null;
+}
+
+function formatDisplayName(name, id, privacyOn) {
+  if (!privacyOn) return name;
+  const parts = String(name || ``).trim().split(/\s+/);
+  const first = parts[0] || `Student`;
+  const shortFirst = first.length > 2 ? `${first.slice(0, 2)}***` : first;
+  const tag = String(id || ``).slice(-4);
+  return `${shortFirst} (${tag})`;
+}
+
+/* =========================================================================
+   7. HEADER & NAVIGATION
+   ========================================================================= */
+function updateHeader() {
+  const hdr = document.getElementById(`workspace-header`);
+  if (!hdr) return;
+  if (appState.view === `welcome` || appState.view === `teacher`) {
+    hdr.classList.add(`hidden`);
+    return;
+  }
+  hdr.classList.remove(`hidden`);
+  const m = computeMetricsFor(appState.progress);
+  const nameText = appState.progress.studentName.trim() || `Student`;
+  const classText = appState.progress.studentClass.trim() ? ` • ${appState.progress.studentClass.trim()}` : ``;
+  const studentBadge = document.getElementById(`hdr-student-badge`);
+  if (studentBadge) studentBadge.textContent = `${nameText}${classText}`;
+  const idBadge = document.getElementById(`hdr-id-badge`);
+  if (idBadge) idBadge.textContent = appState.progress.studentId || `New ID`;
+  const rank = getCurrentUserRank();
+  const rankBadge = document.getElementById(`hdr-rank-badge`);
+  if (rankBadge) rankBadge.textContent = rank ? `Rank #${rank}` : `Unranked`;
+
+  const scoreEl = document.getElementById(`hdr-score`);
+  if (scoreEl) scoreEl.textContent = String(m.earnedPoints);
+  const maxEl = document.getElementById(`hdr-max-score`);
+  if (maxEl) maxEl.textContent = String(m.maxPoints);
+  const accEl = document.getElementById(`hdr-accuracy`);
+  if (accEl) accEl.textContent = `${m.accuracyPct}%`;
+
+  const progLbl = document.getElementById(`hdr-progress-label`);
+  if (progLbl) progLbl.textContent = `Worksheet Progress: ${m.progressPct}%`;
+  const compEl = document.getElementById(`hdr-completed-count`);
+  if (compEl) compEl.textContent = `${m.completedCount} / ${m.totalActivities} Activities Completed`;
+
+  const progFill = document.getElementById(`hdr-progress-fill`);
+  if (progFill) progFill.style.width = `${m.progressPct}%`;
+  const progBar = document.getElementById(`hdr-progress-bar`);
+  if (progBar) progBar.setAttribute(`aria-valuenow`, String(m.progressPct));
+
+  const soundLbl = document.getElementById(`sound-toggle-label`);
+  if (soundLbl) soundLbl.textContent = appState.soundEnabled ? `Sound On` : `Muted`;
+
+  setSaveStatus(saveStatusState);
+
+  const nav = document.getElementById(`activity-nav-strip`);
+  if (nav) {
+    nav.innerHTML = ACTIVITIES.map((act, idx) => {
+      const isDone = m.breakdown[idx] && m.breakdown[idx].done;
+      const isActive = appState.view === `activity` && appState.progress.currentActivity === idx;
+      return `<button type="button" class="nav-pill ${isActive ? `active` : ``} ${isDone ? `done` : ``}" onclick="goToActivity(${idx})">
+        ${isDone ? `<i data-lucide="check-circle" aria-hidden="true"></i>` : ``}
+        <span>${act.title}</span>
+      </button>`;
+    }).join(``);
+  }
+}
+
+function startNewStudentSession() {
+  const stage = document.getElementById(`stage-container`);
+  const nameInput = stage ? stage.querySelector(`[data-ref="input-student-name"]`) : null;
+  const classInput = stage ? stage.querySelector(`[data-ref="input-student-class"]`) : null;
+  const idInput = stage ? stage.querySelector(`[data-ref="input-student-id"]`) : null;
+  const errEl = stage ? stage.querySelector(`[data-ref="welcome-error"]`) : null;
+
+  const nameVal = nameInput ? nameInput.value.trim() : ``;
+  const classVal = classInput ? classInput.value.trim() : ``;
+  const customId = idInput ? idInput.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, ``) : ``;
+
+  if (!nameVal || nameVal.length < 2) {
+    if (errEl) {
+      errEl.textContent = `Please enter your student name (at least 2 characters) before starting.`;
+      errEl.classList.remove(`hidden`);
+    }
+    if (nameInput) nameInput.focus();
+    return;
+  }
+
+  let finalId = customId || generateStudentId();
+  if (appState.profiles && appState.profiles[finalId]) {
+    if (errEl) {
+      errEl.textContent = `Student ID "${finalId}" already exists! Click that profile below to resume, or clear the ID field to auto-generate a unique Student ID.`;
+      errEl.classList.remove(`hidden`);
+    }
+    if (idInput) idInput.focus();
+    return;
+  }
+
+  appState.progress = createBlankProgress(finalId, nameVal, classVal || `Grade 4`);
+  appState.activeStudentId = finalId;
+  appState.view = `activity`;
+  playChime(`success`);
+  renderApp();
+  saveState();
+}
+
+function loadSavedProfile(studentId) {
+  const prof = appState.profiles && appState.profiles[studentId];
+  if (!prof) return;
+  appState.progress = normalizeProgressObject(prof, studentId);
+  appState.activeStudentId = studentId;
+  appState.view = `activity`;
+  playChime(`success`);
+  renderApp();
+  saveState();
+}
+
+function goHome() {
+  saveState();
+  appState.view = `welcome`;
+  renderApp();
+}
+
+function goToActivity(idx) {
+  if (idx < 0) idx = 0;
+  if (idx >= ACTIVITIES.length) {
+    openResultsPage();
+    return;
+  }
+  appState.view = `activity`;
+  appState.progress.currentActivity = idx;
+  playChime(`tap`);
+  renderApp();
+  saveState();
+  window.scrollTo({ top: 0, behavior: `smooth` });
+}
+
+function openResultsPage() {
+  appState.view = `results`;
+  playChime(`success`);
+  renderApp();
+  saveState();
+  window.scrollTo({ top: 0, behavior: `smooth` });
+}
+
+function openLeaderboardPage() {
+  appState.view = `leaderboard`;
+  playChime(`tap`);
+  renderApp();
+  saveState();
+  window.scrollTo({ top: 0, behavior: `smooth` });
+}
+
+function openTeacherDashboard() {
+  saveState();
+  appState.view = `teacher`;
+  playChime(`tap`);
+  renderApp();
+  window.scrollTo({ top: 0, behavior: `smooth` });
+}
+
+function resetCurrentStudentProgress(btn) {
+  if (btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Confirm Reset (${appState.progress.studentId})?`;
+    return;
+  }
+  const keepId = appState.progress.studentId;
+  const keepName = appState.progress.studentName;
+  const keepClass = appState.progress.studentClass;
+  appState.progress = createBlankProgress(keepId, keepName, keepClass);
+  appState.view = `activity`;
+  playChime(`tap`);
+  renderApp();
+  saveState();
+}
+
+function deleteStudentProfile(studentId, btn) {
+  if (!appState.profiles || !appState.profiles[studentId]) return;
+  if (btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to delete`;
+    return;
+  }
+  delete appState.profiles[studentId];
+  if (appState.activeStudentId === studentId) {
+    appState.activeStudentId = ``;
+    appState.progress = createBlankProgress(``, ``, ``);
+  }
+  if (appState.teacherSelectedId === studentId) {
+    appState.teacherSelectedId = ``;
+  }
+  playChime(`tap`);
+  renderApp();
+  saveState();
+}
+
+/* =========================================================================
+   8. WELCOME & STUDENT REGISTRATION VIEW
+   ========================================================================= */
+function renderWelcomeView() {
+  const previewScenes = [
+    { id: `wake_up`, label: `Wake up` },
+    { id: `brush_teeth`, label: `Brush teeth` },
+    { id: `have_breakfast`, label: `Have breakfast` },
+    { id: `go_school`, label: `Go to school` }
+  ];
+  const savedIds = Object.keys(appState.profiles || {});
+  const activeProf = appState.activeStudentId && appState.profiles[appState.activeStudentId];
+
+  return `
+  <section class="hero-panel">
+    <div class="welcome-grid">
+      <div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <span class="kicker">Elementary School (SD) • Interactive English Worksheet</span>
+          <span class="badge positive">${saveStatusState}</span>
+        </div>
+        <h1 class="display" style="margin-top: var(--space-xs);">My Daily <em>Activities</em></h1>
+        <p class="subhead" style="margin-top: var(--space-sm); color: var(--secondary);">
+          Classroom-ready English routines, clock reading, comprehension, and writing assessment.
+        </p>
+        <p class="muted" style="margin-top: var(--space-md); max-width: 60ch;">
+          Start a new student session below. Every student gets a unique ID so classmates with the same name never overwrite each other's work!
+        </p>
+
+        ${activeProf ? `
+        <div class="feedback-banner info" style="margin-top: var(--space-md);">
+          <div class="feedback-title">
+            <i data-lucide="play-circle" aria-hidden="true"></i>
+            <span>Active Session Ready: ${escapeHtml(activeProf.studentName)} (${escapeHtml(activeProf.studentId)})</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="loadSavedProfile('${escapeAttr(activeProf.studentId)}')">
+              Resume Current Session
+            </button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="resetCurrentStudentProgress(this)">
+              Reset This Student Only
+            </button>
+          </div>
+        </div>
+        ` : ``}
+
+        <div class="welcome-form-grid">
+          <div class="field-group">
+            <label class="field-label" for="welcome-name-input">Student Name</label>
+            <input type="text" id="welcome-name-input" data-ref="input-student-name" class="input-pill"
+              placeholder="e.g., Dika" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="welcome-class-input">Class / Grade</label>
+            <input type="text" id="welcome-class-input" data-ref="input-student-class" class="input-pill"
+              placeholder="e.g., Grade 4A" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="welcome-id-input">Student ID (Optional)</label>
+            <input type="text" id="welcome-id-input" data-ref="input-student-id" class="input-pill"
+              placeholder="Auto-generated if blank" autocomplete="off">
+          </div>
+        </div>
+
+        <div data-ref="welcome-error" class="feedback-banner error hidden" role="alert"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-lg); align-items: center;">
+          <button type="button" class="btn btn-primary" onclick="startNewStudentSession()">
+            <i data-lucide="user-plus" aria-hidden="true"></i>
+            <span>START NEW SESSION</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="openLeaderboardPage()">
+            <i data-lucide="trophy" aria-hidden="true"></i>
+            <span>LEADERBOARD</span>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="openTeacherDashboard()">
+            <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+            <span>TEACHER DASHBOARD</span>
+          </button>
+        </div>
+
+        ${savedIds.length > 0 ? `
+        <div style="margin-top: var(--space-lg);">
+          <p class="kicker">Saved Classroom Students (${savedIds.length}) — Tap to Resume</p>
+          <div class="saved-profiles-row">
+            ${savedIds.map(id => {
+              const prof = appState.profiles[id];
+              const m = computeMetricsFor(prof);
+              return `<button type="button" class="btn btn-soft btn-sm" onclick="loadSavedProfile('${escapeAttr(id)}')">
+                <i data-lucide="user-check" aria-hidden="true"></i>
+                <span>${escapeHtml(prof.studentName)} • ${escapeHtml(prof.studentClass || `SD`)} (${escapeHtml(id)}) — ${m.earnedPoints}/${m.maxPoints} pts</span>
+              </button>`;
+            }).join(``)}
+          </div>
+        </div>
+        ` : ``}
+
+        <div class="feedback-banner info" style="margin-top: var(--space-lg);">
+          <div class="feedback-title">
+            <i data-lucide="info" aria-hidden="true"></i>
+            <span>Classroom Storage &amp; Scoring Guide</span>
+          </div>
+          <p class="feedback-detail">
+            <strong>100-Point Assessment:</strong> Points are awarded only for correct answers and rubric-checked writing across all 8 activities (Act 1: 10, Act 2: 10, Act 3: 8, Act 4: 12, Act 5: 10, Act 6: 10, Act 7: 10, Act 8: 30).<br>
+            <strong>Storage Note:</strong> Progress saves automatically inside this session/app environment, but does not auto-sync across separate classroom computers or browsers. Teachers should use <em>Teacher Dashboard → Full JSON Backup</em> to save and transfer class records.
+          </p>
+        </div>
+        ${storageNotice ? `<div class="feedback-banner retry" role="status"><p class="feedback-detail">${escapeHtml(storageNotice)}</p></div>` : ``}
+      </div>
+
+      <div class="hero-illustration-stage" aria-label="Preview of Milo's daily activities">
+        ${previewScenes.map((sc, idx) => `
+        <button type="button" class="mini-scene-tile" onclick="speakPreviewScene(${idx})">
+          <div style="width: 100%; aspect-ratio: 4/3;">${renderSceneSVG(sc.id)}</div>
+          <span>${sc.label}</span>
+        </button>
+        `).join(``)}
+      </div>
+    </div>
+  </section>
+  `;
+}
+
+function speakPreviewScene(idx) {
+  const labels = [`Wake up`, `Brush teeth`, `Have breakfast`, `Go to school`];
+  if (labels[idx]) speakText(labels[idx]);
+}
+
+function renderActivityScoreStrip(actIdx) {
+  const m = computeMetricsFor(appState.progress);
+  const b = m.breakdown[actIdx];
+  if (!b) return ``;
+  return `
+  <div class="score-strip tabular">
+    <span class="badge ${b.done ? `positive` : b.status === `In Progress` ? `warning` : `grape`}">${b.status}</span>
+    <span>Points: <strong>${b.pts} / ${b.max}</strong></span>
+    <span>• Correct: <strong>${b.correct}</strong></span>
+    <span>• Incorrect: <strong>${b.incorrect}</strong></span>
+    <span>• Attempted: <strong>${b.attempted}/${b.total}</strong></span>
+    <span>• Unanswered: <strong>${b.unanswered}</strong></span>
+    <span>• Accuracy: <strong>${b.accuracy}%</strong></span>
+  </div>
+  `;
+}
+
+/* =========================================================================
+   9. ACTIVITY 1: VOCABULARY CARDS + ASSESSED QUICK CHECK (10 PTS)
+   ========================================================================= */
+function renderActivity1() {
+  const explored = Object.keys(appState.progress.vocabExplored || {}).length;
+  const renderGroup = (list) => list.map(item => {
+    const isExplored = Boolean(appState.progress.vocabExplored[item.id]);
+    const showExample = Boolean(appState.progress.vocabExamplesOpen[item.id]);
+    return `<button type="button" class="vocab-card ${isExplored ? `explored` : ``}" onclick="exploreVocab('${item.id}')">
+      <div class="vocab-art">${renderSceneSVG(item.id)}</div>
+      <p class="vocab-title">${item.phrase}</p>
+      ${showExample ? `<div class="vocab-example">
+        <div>${item.tip}</div>
+        <div style="margin-top: var(--space-xs); color: var(--primary);">"${item.example}"</div>
+      </div>` : `<span class="badge ${isExplored ? `positive` : `sky`}">
+        <i data-lucide="${isExplored ? `check` : `volume-2`}" aria-hidden="true"></i>
+        <span>${isExplored ? `Practiced` : `Tap to Hear & Learn`}</span>
+      </span>`}
+    </button>`;
+  }).join(``);
+
+  return `
+  <section class="card">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+      <div>
+        <p class="kicker">Activity 1 • Vocabulary Builder</p>
+        <h2 class="section-title">Daily Activity Vocabulary: <em>Explore &amp; Check!</em></h2>
+        <p class="muted" style="margin-top: var(--space-xs);">
+          First, tap the picture cards to hear pronunciation and meanings. Then answer the 5 Vocabulary Check questions below to earn your 10 points!
+        </p>
+      </div>
+      <span class="badge sky tabular">${explored} / ${ALL_VOCAB.length} Cards Explored</span>
+    </div>
+    ${renderActivityScoreStrip(0)}
+
+    <h3 class="subhead" style="margin-top: var(--space-lg); margin-bottom: var(--space-md);">Core Daily Routine (12 Activities)</h3>
+    <div class="card-grid">${renderGroup(VOCAB_CORE)}</div>
+
+    <h3 class="subhead" style="margin-top: var(--space-xl); margin-bottom: var(--space-md);">More Everyday Activities (6 Activities)</h3>
+    <div class="card-grid">${renderGroup(VOCAB_EXTRA)}</div>
+
+    <div class="card tint-grape" style="margin-top: var(--space-xl);">
+      <h3 class="subhead">Vocabulary Mastery Check (5 Questions × 2 pts = 10 pts)</h3>
+      <p class="muted" style="margin-top: var(--space-xs);">Choose the daily activity that matches each clue. You can review wrong answers and try again!</p>
+      <div class="options-stack" style="margin-top: var(--space-md);">
+        ${VOCAB_QUIZ.map((q, qIdx) => {
+          const chosen = appState.progress.vocabQuizAnswers[q.id];
+          const isRight = chosen === q.answer;
+          const trk = appState.progress.itemTracker && appState.progress.itemTracker[`vocab_${q.id}`];
+          return `
+          <div class="card" style="box-shadow: var(--shadow-sky);">
+            <div style="display: flex; gap: var(--space-md); align-items: center; flex-wrap: wrap;">
+              <div class="match-thumb">${renderSceneSVG(q.artId)}</div>
+              <div style="flex: 1;">
+                <strong>${qIdx + 1}. ${q.prompt}</strong>
+                ${trk ? `<span class="badge sky" style="margin-left: var(--space-xs);">${trk.attempts === 1 ? `1st Attempt` : `Attempt #${trk.attempts}`}</span>` : ``}
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm);">
+                  ${q.options.map((opt, optIdx) => {
+                    let cls = `btn-soft`;
+                    if (chosen === opt) cls = isRight ? `btn-primary` : `btn-secondary`;
+                    return `<button type="button" class="btn ${cls} btn-sm" onclick="answerVocabQuiz('${q.id}', ${optIdx})">${opt}</button>`;
+                  }).join(``)}
+                </div>
+              </div>
+            </div>
+            ${chosen ? `
+            <div class="feedback-banner ${isRight ? `success` : `retry`}" role="status">
+              <div class="feedback-title">
+                <i data-lucide="${isRight ? `check-circle` : `lightbulb`}" aria-hidden="true"></i>
+                <span>${isRight ? `Correct! "${q.answer}" (+2 pts)` : `Incorrect — you selected "${chosen}". Try another option!`}</span>
+              </div>
+              <p class="feedback-detail">
+                ${isRight ? `${q.explain} <strong>Tip:</strong> ${q.tip}` : `<strong>Explanation:</strong> ${q.explain}<br><strong>Learning Tip:</strong> ${q.tip} (Correct answer: <strong>${q.answer}</strong>)`}
+              </p>
+            </div>
+            ` : ``}
+          </div>`;
+        }).join(``)}
+      </div>
+    </div>
+    ${renderActivityFooter(0)}
+  </section>
+  `;
+}
+
+function exploreVocab(id) {
+  const item = ALL_VOCAB.find(x => x.id === id);
+  if (!item) return;
+  appState.progress.vocabExplored[id] = true;
+  appState.progress.vocabExamplesOpen[id] = !appState.progress.vocabExamplesOpen[id];
+  speakText(`${item.phrase}. ${item.example}`);
+  renderApp();
+  saveState();
+}
+
+function answerVocabQuiz(qId, optIdx) {
+  const q = VOCAB_QUIZ.find(x => x.id === qId);
+  if (!q || !q.options[optIdx]) return;
+  const opt = q.options[optIdx];
+  appState.progress.vocabQuizAnswers[qId] = opt;
+  const isRight = opt === q.answer;
+  trackItemAttempt(`vocab_${qId}`, isRight, `Vocabulary: "${q.prompt}" — Answer: "${q.answer}". ${q.explain}`, opt);
+  playChime(isRight ? `success` : `error`);
+  if (isRight) speakText(`Great! ${opt}`);
+  renderApp();
+  saveState();
+}
+
+/* =========================================================================
+   10. ACTIVITY 2: WHAT TIME IS IT? (10 PTS)
+   ========================================================================= */
+function formatClockExpression(h, m) {
+  const names = [``, `One`, `Two`, `Three`, `Four`, `Five`, `Six`, `Seven`, `Eight`, `Nine`, `Ten`, `Eleven`, `Twelve`];
+  const hr = names[h] || String(h);
+  if (m === 0) return `${hr} o'clock`;
+  if (m === 30) return `Half past ${hr.toLowerCase()}`;
+  return `${h}:${m < 10 ? `0${m}` : m}`;
+}
+
+function renderActivity2() {
+  return `
+  <section class="card tint-sky">
+    <div>
+      <p class="kicker">Activity 2 • Telling Time</p>
+      <h2 class="section-title">What Time Is It? <em>Let's Read the Clock!</em></h2>
+      <p class="muted" style="margin-top: var(--space-xs);">Move the clock hands on the left to practice, then answer all 5 clock questions on the right (2 pts each).</p>
+    </div>
+    ${renderActivityScoreStrip(1)}
+
+    <div class="clock-lab-grid" style="margin-top: var(--space-lg);">
+      <div class="clock-face-wrap">
+        <p class="kicker">Interactive Analog Clock</p>
+        ${renderAnalogClockSVG(appState.progress.clockHour, appState.progress.clockMin, 210)}
+        <div class="clock-readout tabular">
+          ${appState.progress.clockHour}:${appState.progress.clockMin === 0 ? `00` : appState.progress.clockMin} — ${formatClockExpression(appState.progress.clockHour, appState.progress.clockMin)}
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); width: 100%;">
+          <div class="field-group">
+            <label class="field-label" for="clock-hour-slider">Hour Hand (${appState.progress.clockHour})</label>
+            <input type="range" id="clock-hour-slider" min="1" max="12" value="${appState.progress.clockHour}"
+              oninput="setInteractiveClock(Number(this.value), appState.progress.clockMin, false)">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="clock-min-select">Minute Hand</label>
+            <select id="clock-min-select" class="select-pill" onchange="setInteractiveClock(appState.progress.clockHour, Number(this.value), true)">
+              <option value="0" ${appState.progress.clockMin === 0 ? `selected` : ``}>:00 (o'clock)</option>
+              <option value="30" ${appState.progress.clockMin === 30 ? `selected` : ``}>:30 (half past)</option>
+            </select>
+          </div>
+        </div>
+        <div class="preset-row">
+          ${CLOCK_PRESETS.map((pr, idx) => `<button type="button" class="btn btn-soft btn-sm" onclick="setClockPreset(${idx})">
+            ${pr.hour}:${pr.min === 0 ? `00` : pr.min}
+          </button>`).join(``)}
+        </div>
+      </div>
+
+      <div class="options-stack">
+        <p class="kicker">Clock Quiz — Instant Explanations &amp; Retry</p>
+        ${CLOCK_QUIZ.map((q, qIdx) => {
+          const chosen = appState.progress.clockAnswers[q.id];
+          const isRight = chosen === q.answer;
+          const wrongWhy = chosen && !isRight ? (q.wrongReasons[chosen] || `Look carefully at both clock hands.`) : ``;
+          const trk = appState.progress.itemTracker && appState.progress.itemTracker[`clock_${q.id}`];
+          return `
+          <div class="card" style="padding: var(--space-md); box-shadow: var(--shadow-grape);">
+            <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
+              ${renderAnalogClockSVG(q.hour, q.min, 82)}
+              <div style="flex: 1;">
+                <strong>Question ${qIdx + 1}: What time is ${q.label}?</strong>
+                ${trk ? `<span class="badge sky" style="margin-left: var(--space-xs);">${trk.attempts === 1 ? `1st Attempt` : `Attempt #${trk.attempts}`}</span>` : ``}
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm);">
+                  ${q.options.map((opt, optIdx) => {
+                    let cls = `btn-soft`;
+                    if (chosen === opt) cls = isRight ? `btn-primary` : `btn-secondary`;
+                    return `<button type="button" class="btn ${cls} btn-sm" onclick="answerClockQuiz('${q.id}', ${optIdx})">${opt}</button>`;
+                  }).join(``)}
+                </div>
+              </div>
+            </div>
+            ${chosen ? `
+            <div class="feedback-banner ${isRight ? `success` : `retry`}" role="status">
+              <div class="feedback-title">
+                <i data-lucide="${isRight ? `check-circle` : `lightbulb`}" aria-hidden="true"></i>
+                <span>${isRight ? `Correct! "${q.answer}" (+2 pts)` : `Incorrect — you picked "${chosen}". Try again!`}</span>
+              </div>
+              <p class="feedback-detail">
+                ${isRight
+                  ? `${q.rightReason} <strong>Tip:</strong> ${q.tip}`
+                  : `<strong>Why:</strong> ${wrongWhy}<br><strong>Correct Answer:</strong> "${q.answer}" — ${q.rightReason}<br><strong>Tip:</strong> ${q.tip}`}
+              </p>
+            </div>
+            ` : ``}
+          </div>`;
+        }).join(``)}
+      </div>
+    </div>
+    ${renderActivityFooter(1)}
+  </section>
+  `;
+}
+
+function setInteractiveClock(hour, min, shouldSpeak) {
+  appState.progress.clockHour = hour;
+  appState.progress.clockMin = min;
+  if (shouldSpeak) speakText(formatClockExpression(hour, min));
+  renderApp();
+  saveState();
+}
+
+function setClockPreset(idx) {
+  const pr = CLOCK_PRESETS[idx];
+  if (!pr) return;
+  setInteractiveClock(pr.hour, pr.min, true);
+}
+
+function answerClockQuiz(qId, optIdx) {
+  const q = CLOCK_QUIZ.find(x => x.id === qId);
+  if (!q || !q.options[optIdx]) return;
+  const opt = q.options[optIdx];
+  appState.progress.clockAnswers[qId] = opt;
+  const isRight = opt === q.answer;
+  trackItemAttempt(`clock_${qId}`, isRight, `Clock ${q.label} — Answer: "${q.answer}". ${q.rightReason}`, opt);
+  playChime(isRight ? `success` : `error`);
+  if (isRight) speakText(`Great job! ${opt}`);
+  renderApp();
+  saveState();
+}
+
+/* =========================================================================
+   11. ACTIVITY 3: ORDER THE ROUTINE (8 PTS)
+   ========================================================================= */
+function renderActivity3() {
+  let correctSpots = 0;
+  appState.progress.sequenceOrder.forEach((id, idx) => {
+    if (SEQUENCE_CORRECT[idx] && SEQUENCE_CORRECT[idx].id === id) correctSpots++;
+  });
+  const trk = appState.progress.itemTracker && appState.progress.itemTracker[`seq_order`];
+  return `
+  <section class="card tint-grape">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+      <div>
+        <p class="kicker">Activity 3 • Logical Sequence</p>
+        <h2 class="section-title">Put the Activities in Order: <em>My Daily Routine Sequence</em></h2>
+        <p class="muted" style="margin-top: var(--space-xs);">Drag cards or use the Up / Down buttons to arrange Milo's day from Step 1 to Step 8, then click Check Order (1 pt per correct position).</p>
+      </div>
+      ${trk ? `<span class="badge sky">${trk.attempts === 1 ? `1st Check` : `Check #${trk.attempts}`}</span>` : ``}
+    </div>
+    ${renderActivityScoreStrip(2)}
+
+    <div class="sequence-list" style="margin-top: var(--space-lg);">
+      ${appState.progress.sequenceOrder.map((id, idx) => {
+        const item = SEQUENCE_CORRECT.find(x => x.id === id);
+        const expected = SEQUENCE_CORRECT[idx];
+        if (!item || !expected) return ``;
+        const isPosCorrect = appState.progress.sequenceChecked && expected.id === id;
+        const isPosWrong = appState.progress.sequenceChecked && expected.id !== id;
+        const actualPos = SEQUENCE_CORRECT.findIndex(x => x.id === id) + 1;
+        return `
+        <div class="sequence-item ${isPosCorrect ? `correct` : ``} ${isPosWrong ? `wrong` : ``}"
+          draggable="true" ondragstart="dragSeqStart(event, ${idx})" ondragover="event.preventDefault()" ondrop="dropSeqItem(event, ${idx})">
+          <div class="sequence-top">
+            <div class="sequence-left">
+              <span class="step-badge">${idx + 1}</span>
+              <div class="match-thumb">${renderSceneSVG(item.artId)}</div>
+              <strong style="font-size: 1.05rem;">${item.text}</strong>
+            </div>
+            <div class="seq-controls">
+              <button type="button" class="btn btn-soft btn-sm" ${idx === 0 ? `disabled` : ``} onclick="moveSequenceCard(${idx}, -1)" aria-label="Move ${item.text} up">
+                <i data-lucide="arrow-up" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="btn btn-soft btn-sm" ${idx === appState.progress.sequenceOrder.length - 1 ? `disabled` : ``} onclick="moveSequenceCard(${idx}, 1)" aria-label="Move ${item.text} down">
+                <i data-lucide="arrow-down" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          ${isPosWrong ? `<p class="feedback-detail">
+            <strong>Why this is wrong:</strong> "${item.text}" belongs in <strong>Step ${actualPos}</strong> (${item.why}) Step ${idx + 1} should be <strong>"${expected.text}"</strong>.
+          </p>` : ``}
+          ${isPosCorrect ? `<p class="feedback-detail" style="color: var(--positive);">
+            <strong>Correct (+1 pt)!</strong> ${expected.why}
+          </p>` : ``}
+        </div>`;
+      }).join(``)}
+    </div>
+
+    <div style="display: flex; gap: var(--space-md); margin-top: var(--space-lg); flex-wrap: wrap;">
+      <button type="button" class="btn btn-primary" onclick="checkSequenceOrder()">
+        <i data-lucide="check-circle" aria-hidden="true"></i>
+        <span>CHECK ORDER</span>
+      </button>
+      <button type="button" class="btn btn-soft" onclick="resetSequenceOrder()">Reset Order</button>
+    </div>
+
+    ${appState.progress.sequenceChecked ? `
+    <div class="feedback-banner ${correctSpots === 8 ? `success` : `retry`}" role="status">
+      <div class="feedback-title">
+        <i data-lucide="${correctSpots === 8 ? `sparkles` : `lightbulb`}" aria-hidden="true"></i>
+        <span>${correctSpots === 8 ? `Perfect Sequence! 8 / 8 pts!` : `${correctSpots} / 8 steps in the right position (${correctSpots} pts)`}</span>
+      </div>
+      <p class="feedback-detail">
+        ${correctSpots === 8
+          ? `You followed Milo's whole day from waking up in the morning to going to bed at night.`
+          : `Move the highlighted yellow cards using the Up/Down buttons and click Check Order again to improve your score.`}
+      </p>
+    </div>
+    ` : ``}
+    ${renderActivityFooter(2)}
+  </section>
+  `;
+}
+
+let dragSeqFromIdx = null;
+function dragSeqStart(ev, idx) {
+  dragSeqFromIdx = idx;
+  if (ev.dataTransfer) ev.dataTransfer.setData(`text/plain`, String(idx));
+}
+function dropSeqItem(ev, toIdx) {
+  ev.preventDefault();
+  if (dragSeqFromIdx === null || dragSeqFromIdx === toIdx) return;
+  const arr = [...appState.progress.sequenceOrder];
+  const [moved] = arr.splice(dragSeqFromIdx, 1);
+  arr.splice(toIdx, 0, moved);
+  appState.progress.sequenceOrder = arr;
+  appState.progress.sequenceChecked = false;
+  dragSeqFromIdx = null;
+  playChime(`tap`);
+  renderApp();
+  saveState();
+}
+function moveSequenceCard(idx, delta) {
+  const target = idx + delta;
+  if (target < 0 || target >= appState.progress.sequenceOrder.length) return;
+  const arr = [...appState.progress.sequenceOrder];
+  const temp = arr[idx];
+  arr[idx] = arr[target];
+  arr[target] = temp;
+  appState.progress.sequenceOrder = arr;
+  appState.progress.sequenceChecked = false;
+  playChime(`tap`);
+  renderApp();
+  saveState();
+}
+function checkSequenceOrder() {
+  appState.progress.sequenceChecked = true;
+  let right = 0;
+  appState.progress.sequenceOrder.forEach((id, idx) => {
+    if (SEQUENCE_CORRECT[idx] && SEQUENCE_CORRECT[idx].id === id) right++;
+  });
+  trackItemAttempt(`seq_order`, right === 8, `Routine Sequence — Starts with "Wake up." (1) and ends with "Go to bed." (8).`, appState.progress.sequenceOrder);
+  playChime(right === 8 ? `success` : `error`);
+  renderApp();
+  saveState();
+}
+function resetSequenceOrder() {
+  appState.progress.sequenceOrder = [...SEQUENCE_INITIAL];
+  appState.progress.sequenceChecked = false;
+  renderApp();
+  saveState();
+}
+
+/* =========================================================================
+   12. ACTIVITY 4: FILL IN THE BLANKS (12 PTS)
+   ========================================================================= */
+function renderActivity4() {
+  const usedWords = Object.values(appState.progress.fillAnswers || {});
+  return `
+  <section class="card">
+    <div>
+      <p class="kicker">Activity 4 • Grammar &amp; Context</p>
+      <h2 class="section-title">Complete the Sentences: <em>My Daily Routine</em></h2>
+      <p class="muted" style="margin-top: var(--space-xs);">Tap a word from the Word Bank, then tap any blank space! (2 pts per correct blank).</p>
+    </div>
+    ${renderActivityScoreStrip(3)}
+
+    <div style="margin-top: var(--space-lg);">
+      <p class="kicker" style="margin-bottom: var(--space-xs);">Word Bank (Tap a word, then tap a blank)</p>
+      <div class="word-bank">
+        ${WORD_BANK.map((w, wIdx) => {
+          const isSelected = appState.progress.fillSelectedWord === w;
+          const isUsed = usedWords.includes(w);
+          return `<button type="button" class="word-tile ${isSelected ? `selected` : ``} ${isUsed && !isSelected ? `used` : ``}" onclick="selectFillWord(${wIdx})">${w}</button>`;
+        }).join(``)}
+      </div>
+    </div>
+
+    <div class="options-stack" style="margin-top: var(--space-lg);">
+      ${FILL_BLANKS.map((b, idx) => {
+        const val = appState.progress.fillAnswers[b.id] || ``;
+        const hasAnswer = Boolean(val);
+        const isRight = hasAnswer && val === b.answer;
+        const isWrong = hasAnswer && val !== b.answer;
+        const wrongWhy = isWrong ? (b.wrongReasons[val] || `Check the grammar and time of day.`) : ``;
+        const trk = appState.progress.itemTracker && appState.progress.itemTracker[`fill_${b.id}`];
+        return `
+        <div class="sentence-card">
+          <div class="sentence-row">
+            <span class="badge grape">${idx + 1}</span>
+            <span>${b.before}</span>
+            <button type="button" class="blank-slot ${isRight ? `correct` : ``} ${isWrong ? `wrong` : ``}" onclick="fillBlankSlot('${b.id}')">
+              ${val || `tap to place`}
+            </button>
+            <span>${b.after}</span>
+            ${trk ? `<span class="badge sky">${trk.attempts === 1 ? `1st Attempt` : `Attempt #${trk.attempts}`}</span>` : ``}
+          </div>
+          ${hasAnswer ? `
+          <div class="feedback-banner ${isRight ? `success` : `retry`}" role="status">
+            <div class="feedback-title">
+              <i data-lucide="${isRight ? `check-circle` : `lightbulb`}" aria-hidden="true"></i>
+              <span>${isRight ? `Correct! "${b.before} ${b.answer} ${b.after}" (+2 pts)` : `Incorrect — "${val}" does not fit blank ${idx + 1}.`}</span>
+            </div>
+            <p class="feedback-detail">
+              ${isRight
+                ? `${b.rightReason} <strong>Tip:</strong> ${b.tip}`
+                : `<strong>Why:</strong> ${wrongWhy}<br><strong>Right Answer:</strong> "${b.answer}" — ${b.rightReason}<br><strong>Tip:</strong> ${b.tip}`}
+            </p>
+          </div>
+          ` : ``}
+        </div>`;
+      }).join(``)}
+    </div>
+
+    <div style="display: flex; gap: var(--space-md); margin-top: var(--space-lg); flex-wrap: wrap;">
+      <button type="button" class="btn btn-primary" onclick="checkFillBlanks()">
+        <i data-lucide="check-circle" aria-hidden="true"></i>
+        <span>Check &amp; Complete Activity 4</span>
+      </button>
+      <button type="button" class="btn btn-soft" onclick="clearFillBlanks()">Clear Blanks</button>
+    </div>
+    ${renderActivityFooter(3)}
+  </section>
+  `;
+}
+
+function selectFillWord(wIdx) {
+  const word = WORD_BANK[wIdx];
+  if (!word) return;
+  appState.progress.fillSelectedWord = appState.progress.fillSelectedWord === word ? null : word;
+  playChime(`tap`);
+  renderApp();
+  saveState();
+}
+
+function fillBlankSlot(blankId) {
+  const b = FILL_BLANKS.find(x => x.id === blankId);
+  if (!b) return;
+  if (appState.progress.fillSelectedWord) {
+    const chosen = appState.progress.fillSelectedWord;
+    appState.progress.fillAnswers[blankId] = chosen;
+    appState.progress.fillSelectedWord = null;
+    const isRight = chosen === b.answer;
+    trackItemAttempt(`fill_${blankId}`, isRight, `Fill Blank "${b.before} ___ ${b.after}" — Answer: "${b.answer}". ${b.rightReason}`, chosen);
+    playChime(isRight ? `success` : `error`);
+  } else if (appState.progress.fillAnswers[blankId]) {
+    delete appState.progress.fillAnswers[blankId];
+  }
+  renderApp();
+  saveState();
+}
+
+function checkFillBlanks() {
+  const answered = FILL_BLANKS.filter(b => Boolean(appState.progress.fillAnswers[b.id])).length;
+  if (answered < FILL_BLANKS.length) {
+    appState.progress.fillChecked = false;
+  } else {
+    appState.progress.fillChecked = true;
+  }
+  let right = 0;
+  FILL_BLANKS.forEach(b => {
+    if (appState.progress.fillAnswers[b.id] === b.answer) right++;
+  });
+  playChime(right === 6 ? `success` : `error`);
+  renderApp();
+  saveState();
+}
+
+function clearFillBlanks() {
+  appState.progress.fillAnswers = {};
+  appState.progress.fillChecked = false;
+  appState.progress.fillSelectedWord = null;
+  renderApp();
+  saveState();
+}
+
+/* =========================================================================
+   13. ACTIVITY 5: READING COMPREHENSION — DIKA'S DAY (10 PTS)
+   ========================================================================= */
+function renderActivity5() {
+  return `
+  <section class="card tint-sky">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+      <div>
+        <p class="kicker">Activity 5 • Reading Comprehension</p>
+        <h2 class="section-title">Read My Daily Routine: <em>Dika's Day</em></h2>
+        <p class="muted" style="margin-top: var(--space-xs);">Read Dika's story carefully, then tap your answer to each question (2 pts each).</p>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="speakReadingStory()">
+        <i data-lucide="volume-2" aria-hidden="true"></i>
+        <span>Listen to Story</span>
+      </button>
+    </div>
+    ${renderActivityScoreStrip(4)}
+
+    <article class="reading-card" style="margin-top: var(--space-lg);">
+      <p class="kicker" style="margin-bottom: var(--space-sm);">Dika's Story</p>
+      ${READING_PASSAGE.map(p => `<p style="margin: 0 0 var(--space-md); max-width: 68ch;">${p}</p>`).join(``)}
+    </article>
+
+    <div class="options-stack" style="margin-top: var(--space-lg);">
+      ${READING_QUESTIONS.map(q => {
+        const chosen = appState.progress.readingAnswers[q.id];
+        const isRight = chosen === q.answer;
+        const wrongWhy = chosen && !isRight ? (q.wrongReasons[chosen] || `Check the passage again for the exact time or event.`) : ``;
+        const trk = appState.progress.itemTracker && appState.progress.itemTracker[`read_${q.id}`];
+        return `
+        <div class="card" style="box-shadow: var(--shadow-pink);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-md);">
+            <p class="subhead">${q.question}</p>
+            ${trk ? `<span class="badge sky">${trk.attempts === 1 ? `1st Attempt` : `Attempt #${trk.attempts}`}</span>` : ``}
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-sm);">
+            ${q.options.map((opt, optIdx) => {
+              let cls = ``;
+              if (chosen === opt) cls = isRight ? `correct` : `wrong`;
+              return `<button type="button" class="option-btn ${cls}" onclick="selectReadingAnswer('${q.id}', ${optIdx})">
+                <span>${opt}</span>
+              </button>`;
+            }).join(``)}
+          </div>
+          ${chosen ? `
+          <div class="feedback-banner ${isRight ? `success` : `retry`}" role="status">
+            <div class="feedback-title">
+              <i data-lucide="${isRight ? `check-circle` : `lightbulb`}" aria-hidden="true"></i>
+              <span>${isRight ? `Correct! "${q.answer}" (+2 pts)` : `Incorrect — "${chosen}" does not match Dika's story.`}</span>
+            </div>
+            <p class="feedback-detail">
+              ${isRight
+                ? `<strong>Passage Evidence:</strong> ${q.explain}`
+                : `<strong>Why:</strong> ${wrongWhy}<br><strong>Passage Evidence:</strong> ${q.explain} (Answer: <strong>${q.answer}</strong>)`}
+            </p>
+          </div>
+          ` : ``}
+        </div>`;
+      }).join(``)}
+    </div>
+    ${renderActivityFooter(4)}
+  </section>
+  `;
+}
+
+function speakReadingStory() { speakText(READING_PASSAGE.join(` `)); }
+
+function selectReadingAnswer(qId, optIdx) {
+  const q = READING_QUESTIONS.find(x => x.id === qId);
+  if (!q || !q.options[optIdx]) return;
+  const opt = q.options[optIdx];
+  appState.progress.readingAnswers[qId] = opt;
+  appState.progress.readingChecked = true;
+  const isRight = opt === q.answer;
+  trackItemAttempt(`read_${qId}`, isRight, `${q.question} — Answer: "${q.answer}". ${q.explain}`, opt);
+  playChime(isRight ? `success` : `error`);
+  renderApp();
+  saveState();
+}
+
+/* =========================================================================
+   14. ACTIVITY 6: SENTENCE BUILDER (10 PTS)
+   ========================================================================= */
+function renderActivity6() {
+  return `
+  <section class="card tint-grape">
+    <div>
+      <p class="kicker">Activity 6 • Simple Present Tense</p>
+      <h2 class="section-title">Arrange the Words: <em>Make a Correct Sentence!</em></h2>
+      <p class="muted" style="margin-top: var(--space-xs);">Tap the word tiles in order to build each English sentence, then click Check Grammar (2 pts per correct sentence).</p>
+    </div>
+    ${renderActivityScoreStrip(5)}
+
+    <div class="options-stack" style="margin-top: var(--space-lg);">
+      ${SCRAMBLE_ITEMS.map((sc, sIdx) => {
+        const selectedIdxs = appState.progress.scrambleSelected[sc.id] || [];
+        const builtSentence = selectedIdxs.map(i => sc.words[i]).join(` `);
+        const isRight = appState.progress.scrambleChecked && builtSentence === sc.answer;
+        const isWrong = appState.progress.scrambleChecked && builtSentence !== sc.answer;
+        const trk = appState.progress.itemTracker && appState.progress.itemTracker[`scram_${sc.id}`];
+        return `
+        <div class="scramble-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <strong>Sentence ${sIdx + 1}</strong>
+              ${trk ? `<span class="badge sky" style="margin-left: var(--space-xs);">${trk.attempts === 1 ? `1st Check` : `Check #${trk.attempts}`}</span>` : ``}
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="clearScrambleItem('${sc.id}')">Clear</button>
+          </div>
+          <div class="answer-tray" aria-label="Sentence ${sIdx + 1} tray">
+            ${selectedIdxs.length === 0
+              ? `<span class="muted">Tap word tiles below in order to build your sentence…</span>`
+              : selectedIdxs.map((wordIdx, pos) => `<button type="button" class="word-tile selected" onclick="removeScrambleWord('${sc.id}', ${pos})">${sc.words[wordIdx]}</button>`).join(``)}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            ${sc.words.map((w, wordIdx) => {
+              const used = selectedIdxs.includes(wordIdx);
+              return `<button type="button" class="word-tile ${used ? `used` : ``}" ${used ? `disabled` : ``} onclick="pickScrambleWord('${sc.id}', ${wordIdx})">${w}</button>`;
+            }).join(``)}
+          </div>
+          ${isRight ? `
+          <div class="feedback-banner success" role="status">
+            <div class="feedback-title">
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+              <span>Correct grammar! "${sc.answer}" (+2 pts)</span>
+            </div>
+            <p class="feedback-detail">${sc.tip}</p>
+          </div>
+          ` : ``}
+          ${isWrong ? `
+          <div class="feedback-banner retry" role="status">
+            <div class="feedback-title">
+              <i data-lucide="lightbulb" aria-hidden="true"></i>
+              <span>${builtSentence ? `Not quite — you built: "${builtSentence}"` : `Sentence ${sIdx + 1} is incomplete.`}</span>
+            </div>
+            <p class="feedback-detail">
+              <strong>Word Order Rule:</strong> ${sc.tip}<br>
+              <strong>Correct Sentence:</strong> "${sc.answer}"
+            </p>
+          </div>
+          ` : ``}
+        </div>`;
+      }).join(``)}
+    </div>
+
+    <div style="margin-top: var(--space-lg);">
+      <button type="button" class="btn btn-primary" onclick="checkScrambleSentences()">
+        <i data-lucide="check-circle" aria-hidden="true"></i>
+        <span>Check Grammar</span>
+      </button>
+    </div>
+    ${renderActivityFooter(5)}
+  </section>
+  `;
+}
+
+function pickScrambleWord(scId, wordIdx) {
+  if (!appState.progress.scrambleSelected[scId]) appState.progress.scrambleSelected[scId] = [];
+  if (!appState.progress.scrambleSelected[scId].includes(wordIdx)) {
+    appState.progress.scrambleSelected[scId].push(wordIdx);
+  }
+  appState.progress.scrambleChecked = false;
+  playChime(`tap`);
+  renderApp();
+  saveState();
+}
+function removeScrambleWord(scId, pos) {
+  if (!appState.progress.scrambleSelected[scId]) return;
+  appState.progress.scrambleSelected[scId].splice(pos, 1);
+  appState.progress.scrambleChecked = false;
+  renderApp();
+  saveState();
+}
+function clearScrambleItem(scId) {
+  appState.progress.scrambleSelected[scId] = [];
+  appState.progress.scrambleChecked = false;
+  renderApp();
+  saveState();
+}
+function checkScrambleSentences() {
+  appState.progress.scrambleChecked = true;
+  let right = 0;
+  SCRAMBLE_ITEMS.forEach(sc => {
+    const built = (appState.progress.scrambleSelected[sc.id] || []).map(idx => sc.words[idx]).join(` `);
+    const isRight = built === sc.answer;
+    if (isRight) right++;
+    trackItemAttempt(`scram_${sc.id}`, isRight, `Sentence Builder — Correct order: "${sc.answer}". ${sc.tip}`, built);
+  });
+  playChime(right >= 4 ? `success` : `error`);
+  renderApp();
+  saveState();
+}
+
+/* =========================================================================
+   15. ACTIVITY 7: MY DAILY ROUTINE TIMELINE & RUBRIC WRITING (10 PTS)
+   ========================================================================= */
+function renderActivity7() {
+  const tr = appState.progress.teacherReviews || {};
+  return `
+  <section class="card">
+    <div>
+      <p class="kicker">Activity 7 • Creative Writing &amp; Timeline</p>
+      <h2 class="section-title">My Daily Routine Timeline: <em>Create Your Own!</em></h2>
+      <p class="muted" style="margin-top: var(--space-xs);">Pick your time and activity for each part of the day, then write 5 complete Simple Present Tense sentences (2 pts per rubric-valid sentence).</p>
+    </div>
+    ${renderActivityScoreStrip(6)}
+
+    <div class="options-stack" style="margin-top: var(--space-lg);">
+      ${TIMELINE_CATEGORIES.map(cat => {
+        const entry = appState.progress.timeline[cat.id] || { time: cat.defaultTime, activity: cat.options[0] };
+        return `<div class="timeline-slot-card">
+          <div>
+            <span class="badge grape">${cat.label}</span>
+            <p class="muted" style="font-size: 0.85rem; margin-top: var(--space-xs);">Choose time &amp; activity</p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="tl-time-${cat.id}">Time (${cat.label})</label>
+            <input type="text" id="tl-time-${cat.id}" class="input-pill" value="${escapeHtml(entry.time)}"
+              oninput="updateTimelineEntry('${cat.id}', 'time', this.value)">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="tl-act-${cat.id}">Activity (${cat.label})</label>
+            <select id="tl-act-${cat.id}" class="select-pill" onchange="updateTimelineEntry('${cat.id}', 'activity', this.value)">
+              ${cat.options.map(opt => `<option value="${opt}" ${entry.activity === opt ? `selected` : ``}>${opt}</option>`).join(``)}
+            </select>
+          </div>
+        </div>`;
+      }).join(``)}
+    </div>
+
+    <div class="card tint-sky" style="margin-top: var(--space-xl);">
+      <h3 class="subhead" style="margin-bottom: var(--space-md);">Your Timeline Preview</h3>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Part of Day</th><th>Time</th><th>Activity</th></tr>
+          </thead>
+          <tbody>
+            ${TIMELINE_CATEGORIES.map(cat => {
+              const entry = appState.progress.timeline[cat.id] || { time: cat.defaultTime, activity: cat.options[0] };
+              return `<tr>
+                <td>${cat.label}</td>
+                <td class="tabular">${escapeHtml(entry.time)}</td>
+                <td>${escapeHtml(entry.activity)}</td>
+              </tr>`;
+            }).join(``)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card tint-grape" style="margin-top: var(--space-xl);">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+        <div>
+          <h3 class="subhead">Write 5 Sentences Using Simple Present Tense</h3>
+          <p class="muted" style="margin-top: var(--space-xs);">Rubric check: Capital letter + Subject ("I") + Routine Verb + Time/Place + Period (.)</p>
+        </div>
+        <div style="display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap;">
+          <span class="badge sky">Teacher Review: ${tr.timelineStatus || `pending`}</span>
+          <button type="button" class="btn btn-soft btn-sm" onclick="fillTimelineExample()">Draft from Timeline</button>
+        </div>
+      </div>
+
+      <div class="options-stack" style="margin-top: var(--space-md);">
+        ${[0, 1, 2, 3, 4].map(i => {
+          const val = appState.progress.timelineSentences[i] || ``;
+          const ev = appState.progress.timelineSaved ? evaluateWritingSentence(val) : null;
+          return `<div class="field-group">
+            <label class="field-label" for="tl-sent-${i}">Sentence ${i + 1}</label>
+            <input type="text" id="tl-sent-${i}" class="input-pill" value="${escapeHtml(val)}"
+              placeholder="e.g., I wake up at 5:00 AM."
+              oninput="updateTimelineSentence(${i}, this.value)">
+            ${ev && !ev.valid ? `<p class="feedback-detail" style="color: var(--warning);">
+              <strong>Needs Revision (0/2 pts):</strong> ${ev.issues.join(` `)}
+            </p>` : ``}
+            ${ev && ev.valid ? `<p class="feedback-detail" style="color: var(--positive);">
+              <strong>Auto-Check Passed (+2 pts):</strong> Capital letter, subject, routine verb, time/place, and punctuation are all correct!
+            </p>` : ``}
+          </div>`;
+        }).join(``)}
+      </div>
+
+      <div style="margin-top: var(--space-md); display: flex; gap: var(--space-md); align-items: center; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" onclick="saveTimelineSentences()">
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>Check &amp; Score Writing</span>
+        </button>
+      </div>
+    </div>
+    ${renderActivityFooter(6)}
+  </section>
+  `;
+}
+
+function updateTimelineEntry(catId, field, value) {
+  if (!appState.progress.timeline[catId]) appState.progress.timeline[catId] = {};
+  appState.progress.timeline[catId][field] = value;
+  renderApp();
+  saveState();
+}
+function updateTimelineSentence(idx, value) {
+  appState.progress.timelineSentences[idx] = value;
+  appState.progress.timelineSaved = false;
+  saveState();
+}
+function fillTimelineExample() {
+  appState.progress.timelineSentences = TIMELINE_CATEGORIES.map(cat => {
+    const entry = appState.progress.timeline[cat.id] || { time: cat.defaultTime, activity: cat.options[0] };
+    return `I ${entry.activity.toLowerCase()} at ${entry.time}.`;
+  });
+  appState.progress.timelineSaved = true;
+  playChime(`success`);
+  renderApp();
+  saveState();
+}
+function saveTimelineSentences() {
+  appState.progress.timelineSaved = true;
+  let validCount = 0;
+  appState.progress.timelineSentences.forEach((s, idx) => {
+    const ok = evaluateWritingSentence(s).valid;
+    if (ok) validCount++;
+    trackItemAttempt(`tl_sent_${idx}`, ok, `Timeline Sentence ${idx + 1} — Follow Simple Present Tense rubric: Subject + Verb + Time + Period.`, s);
+  });
+  playChime(validCount >= 5 ? `success` : `tap`);
+  renderApp();
+  saveState();
+}
+
+/* =========================================================================
+   16. ACTIVITY 8: FINAL DAILY ROUTINE CHALLENGE (30 PTS)
+   ========================================================================= */
+function renderPartCChallenge() {
+  const activityOpts = [`Wake up`, `Have breakfast`, `Go to school`, `Go to bed`];
+  const orderOpts = [`1`, `2`, `3`, `4`];
+  const timeOpts = [`5:00 AM`, `6:30 AM`, `7:00 AM`, `9:00 PM`];
+  const tr = appState.progress.teacherReviews || {};
+
+  return `
+  <section class="card">
+    <div>
+      <p class="kicker">Activity 8 • Final Challenge</p>
+      <h2 class="section-title">Daily Routine Challenge: <em>Guess &amp; Describe!</em></h2>
+      <p class="muted" style="margin-top: var(--space-xs);">Match all 4 pictures (Activity 2 pts, Order 1 pt, Time 2 pts = 20 pts) and write 5 rubric-checked sentences (10 pts) for 30 points total.</p>
+    </div>
+    ${renderActivityScoreStrip(7)}
+
+    <div class="card-grid-lg" style="margin-top: var(--space-lg);">
+      ${CHALLENGE_STEPS.map((step, idx) => {
+        const ans = appState.progress.challengeAnswers[step.id] || {};
+        const actOk = ans.activity === step.correctActivity;
+        const ordOk = ans.order === step.correctOrder;
+        const timeOk = ans.time === step.correctTime;
+        const allOk = actOk && ordOk && timeOk;
+        return `<div class="card tint-sky">
+          <div class="vocab-art" style="margin: 0 auto var(--space-md);">${renderSceneSVG(step.artId)}</div>
+          <p class="kicker" style="margin-bottom: var(--space-sm);">Picture ${idx + 1}</p>
+          <div class="options-stack" style="gap: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="ch-act-${step.id}">1. Activity (2 pts)</label>
+              <select id="ch-act-${step.id}" class="select-pill" onchange="updateChallengeField('${step.id}', 'activity', this.value)">
+                <option value="">Choose activity…</option>
+                ${activityOpts.map(o => `<option value="${o}" ${ans.activity === o ? `selected` : ``}>${o}</option>`).join(``)}
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ch-ord-${step.id}">2. Order (1 pt)</label>
+              <select id="ch-ord-${step.id}" class="select-pill" onchange="updateChallengeField('${step.id}', 'order', this.value)">
+                <option value="">Choose order…</option>
+                ${orderOpts.map(o => `<option value="${o}" ${ans.order === o ? `selected` : ``}>Step ${o}</option>`).join(``)}
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ch-time-${step.id}">3. Matching Time (2 pts)</label>
+              <select id="ch-time-${step.id}" class="select-pill" onchange="updateChallengeField('${step.id}', 'time', this.value)">
+                <option value="">Choose time…</option>
+                ${timeOpts.map(o => `<option value="${o}" ${ans.time === o ? `selected` : ``}>${o}</option>`).join(``)}
+              </select>
+            </div>
+          </div>
+          ${appState.progress.challengeChecked ? `
+          <div class="feedback-banner ${allOk ? `success` : `retry`}" role="status">
+            <div class="feedback-title">
+              <i data-lucide="${allOk ? `check-circle` : `lightbulb`}" aria-hidden="true"></i>
+              <span>${allOk ? `Perfect match (+5 pts)!` : `Check details:`}</span>
+            </div>
+            <p class="feedback-detail">
+              ${allOk
+                ? `${step.correctActivity} is Step ${step.correctOrder} at ${step.correctTime}.`
+                : `${!actOk ? `Activity should be "${step.correctActivity}". ` : ``}${!ordOk ? `Order should be Step ${step.correctOrder}. ` : ``}${!timeOk ? `Time should be ${step.correctTime}. ` : ``}${step.hint}`}
+            </p>
+          </div>
+          ` : ``}
+        </div>`;
+      }).join(``)}
+    </div>
+
+    <div style="margin-top: var(--space-lg);">
+      <button type="button" class="btn btn-primary" onclick="checkChallengeMatches()">
+        <i data-lucide="check-circle" aria-hidden="true"></i>
+        <span>Check Challenge Matches</span>
+      </button>
+    </div>
+
+    <div class="card tint-grape" style="margin-top: var(--space-xl);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+        <div>
+          <h3 class="subhead">Final Routine Writing: "Tell us about your daily routine!" (5 × 2 pts = 10 pts)</h3>
+          <p class="muted" style="margin-top: var(--space-xs);">Write 5 complete sentences. Random characters or incomplete phrases will not earn points.</p>
+        </div>
+        <span class="badge sky">Teacher Review: ${tr.challengeStatus || `pending`}</span>
+      </div>
+      <div class="options-stack" style="margin-top: var(--space-md);">
+        ${[0, 1, 2, 3, 4].map(i => {
+          const val = appState.progress.challengeSentences[i] || ``;
+          const ev = (appState.progress.challengeCompleted || appState.progress.challengeChecked) ? evaluateWritingSentence(val) : null;
+          return `<div class="field-group">
+            <label class="field-label" for="ch-sd-sent-${i}">Sentence ${i + 1} (Starter: ${SPEAKING_STARTERS[i]})</label>
+            <input type="text" id="ch-sd-sent-${i}" class="input-pill" value="${escapeHtml(val)}"
+              placeholder="${SPEAKING_STARTERS[i]}" oninput="updateChallengeSentence(${i}, this.value)">
+            ${ev && !ev.valid ? `<p class="feedback-detail" style="color: var(--warning);"><strong>Needs Revision (0/2 pts):</strong> ${ev.issues.join(` `)}</p>` : ``}
+            ${ev && ev.valid ? `<p class="feedback-detail" style="color: var(--positive);"><strong>Auto-Check Passed (+2 pts):</strong> Well-formed English sentence!</p>` : ``}
+          </div>`;
+        }).join(``)}
+      </div>
+    </div>
+
+    <div class="activity-footer">
+      <button type="button" class="btn btn-soft" onclick="goToActivity(6)">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Previous Activity</span>
+      </button>
+      <button type="button" class="btn btn-primary" onclick="finishChallenge()">
+        <i data-lucide="award" aria-hidden="true"></i>
+        <span>Check All &amp; View Final Feedback</span>
+      </button>
+    </div>
+  </section>
+  `;
+}
+
+function updateChallengeField(stepId, field, value) {
+  if (!appState.progress.challengeAnswers[stepId]) appState.progress.challengeAnswers[stepId] = {};
+  appState.progress.challengeAnswers[stepId][field] = value;
+  appState.progress.challengeChecked = false;
+  saveState();
+}
+
+function checkChallengeMatches() {
+  appState.progress.challengeChecked = true;
+  let rightPics = 0;
+  CHALLENGE_STEPS.forEach(s => {
+    const a = appState.progress.challengeAnswers[s.id] || {};
+    const ok = a.activity === s.correctActivity && a.order === s.correctOrder && a.time === s.correctTime;
+    if (ok) rightPics++;
+    trackItemAttempt(`chal_${s.id}`, ok, `Challenge Picture (${s.correctActivity}) — ${s.hint}`, a);
+  });
+  appState.progress.challengeSentences.forEach((s, idx) => {
+    if (s.trim().length > 0) {
+      const ok = evaluateWritingSentence(s).valid;
+      trackItemAttempt(`chal_sent_${idx}`, ok, `Final Routine Sentence ${idx + 1} — Follow Simple Present Tense rubric.`, s);
+    }
+  });
+  playChime(rightPics === 4 ? `success` : `error`);
+  renderApp();
+  saveState();
+}
+
+function updateChallengeSentence(idx, val) {
+  appState.progress.challengeSentences[idx] = val;
+  saveState();
+}
+
+function finishChallenge() {
+  appState.progress.challengeCompleted = true;
+  checkChallengeMatches();
+  openResultsPage();
+}
+
+/* =========================================================================
+   17. LEADERBOARD VIEW (GENUINE CLASSROOM RECORDS + DEMO SEPARATION)
+   ========================================================================= */
+function renderLeaderboardView() {
+  const isDemo = appState.leaderboardMode === `demo`;
+  const entries = buildLeaderboardEntries(isDemo);
+  const sortKey = appState.leaderboardSort || `score`;
+  const currentRank = getCurrentUserRank();
+  const studentName = appState.progress.studentName.trim() || `Guest`;
+
+  return `
+  <section class="hero-panel">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+      <div>
+        <div style="display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap;">
+          <span class="kicker">Classroom Standings &amp; Rankings</span>
+          <span class="badge ${isDemo ? `warning` : `positive`}">${isDemo ? `DEMO MODE — Sample Peers Shown` : `CLASSROOM MODE — Genuine Records Only`}</span>
+        </div>
+        <h1 class="display" style="margin-top: var(--space-xs);">Interactive <em>Leaderboard</em></h1>
+        <p class="muted" style="margin-top: var(--space-xs);">
+          ${appState.progress.studentName
+            ? `Showing standings for <strong>${escapeHtml(formatDisplayName(studentName, appState.progress.studentId, appState.leaderboardPrivacy))}</strong> (Rank #${currentRank || `—`}).`
+            : `Only real registered classroom students appear in Classroom Mode.`}
+        </p>
+      </div>
+      <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" onclick="${appState.progress.studentName ? `goToActivity(${appState.progress.currentActivity})` : `goHome()`}">
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+          <span>${appState.progress.studentName ? `Back to Worksheet` : `Student Registration`}</span>
+        </button>
+        <button type="button" class="btn btn-soft" onclick="openTeacherDashboard()">
+          <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+          <span>Teacher Dashboard</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="controls-row" style="margin-top: var(--space-lg); margin-bottom: var(--space-lg);">
+      <div class="field-group" style="min-width: 200px;">
+        <label class="field-label" for="lb-sort-select">Sort Leaderboard By</label>
+        <select id="lb-sort-select" class="select-pill" onchange="setLeaderboardSort(this.value)">
+          <option value="score" ${sortKey === `score` ? `selected` : ``}>Highest Score (pts)</option>
+          <option value="accuracy" ${sortKey === `accuracy` ? `selected` : ``}>Best Accuracy (%)</option>
+          <option value="completed" ${sortKey === `completed` ? `selected` : ``}>Activities Completed</option>
+        </select>
+      </div>
+      <div class="field-group" style="min-width: 230px;">
+        <label class="field-label" for="lb-mode-select">Leaderboard Mode</label>
+        <select id="lb-mode-select" class="select-pill" onchange="setLeaderboardMode(this.value)">
+          <option value="classroom" ${!isDemo ? `selected` : ``}>Classroom Mode (Real Students Only)</option>
+          <option value="demo" ${isDemo ? `selected` : ``}>Demo Preview (Includes Sample Peers)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Student Privacy</span>
+        <button type="button" class="btn btn-soft btn-sm" onclick="toggleLeaderboardPrivacy()">
+          <i data-lucide="${appState.leaderboardPrivacy ? `eye-off` : `eye`}" aria-hidden="true"></i>
+          <span>${appState.leaderboardPrivacy ? `Privacy On (Masked Names)` : `Privacy Off (Full Names)`}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Student</th>
+            <th>Student ID</th>
+            <th>Class</th>
+            <th>Score</th>
+            <th>Accuracy</th>
+            <th>Activities</th>
+            <th>Progress</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${entries.length === 0 ? `
+          <tr>
+            <td colspan="8" style="text-align: center; padding: var(--space-xl);">
+              No classroom students registered yet. Return to Student Registration to add real student sessions!
+            </td>
+          </tr>
+          ` : entries.map(e => {
+            const pct = Math.round((e.score / e.maxScore) * 100);
+            const shownName = e.isPeer ? e.name : formatDisplayName(e.name, e.id, appState.leaderboardPrivacy);
+            return `<tr class="${e.isCurrent ? `is-current-user` : ``}">
+              <td class="tabular">
+                <span class="badge ${e.rank === 1 ? `positive` : e.rank === 2 ? `sky` : `grape`}">#${e.rank}</span>
+              </td>
+              <td>
+                <strong>${escapeHtml(shownName)}</strong>
+                ${e.isCurrent ? `<span class="badge" style="margin-left: var(--space-xs);">You</span>` : ``}
+                ${e.isPeer ? `<span class="badge warning" style="margin-left: var(--space-xs);">Demo Sample</span>` : ``}
+              </td>
+              <td class="tabular">${escapeHtml(e.id)}</td>
+              <td>${escapeHtml(e.grade)}</td>
+              <td class="tabular"><strong>${e.score}</strong> / ${e.maxScore} pts</td>
+              <td class="tabular">${e.accuracy}%</td>
+              <td class="tabular">${e.completed} / ${ACTIVITIES.length}</td>
+              <td style="min-width: 130px;">
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill ${e.isCurrent ? `pink` : ``}" style="width: ${pct}%;"></div>
+                </div>
+              </td>
+            </tr>`;
+          }).join(``)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  `;
+}
+
+function setLeaderboardSort(val) { appState.leaderboardSort = val; renderApp(); saveState(); }
+function setLeaderboardMode(val) { appState.leaderboardMode = val; renderApp(); saveState(); }
+function toggleLeaderboardPrivacy() { appState.leaderboardPrivacy = !appState.leaderboardPrivacy; renderApp(); saveState(); }
+
+/* =========================================================================
+   18. FINAL LEARNING FEEDBACK & RESULTS VIEW
+   ========================================================================= */
+function renderResultsView() {
+  const m = computeMetricsFor(appState.progress);
+  const student = appState.progress.studentName.trim() || `Student`;
+  const grade = appState.progress.studentClass.trim() || `Elementary`;
+  const rank = getCurrentUserRank();
+
+  let feedbackTitle = `Keep Going! Every Try Makes You Stronger!`;
+  let feedbackSummary = `You are building your English daily routine skills. Review the tricky items below and try again to raise your score!`;
+  if (m.scorePct >= 85) {
+    feedbackTitle = `Amazing Work! You Are a Daily Routine Superstar!`;
+    feedbackSummary = `You showed strong mastery across vocabulary, telling time, reading comprehension, and Simple Present Tense sentences!`;
+  } else if (m.scorePct >= 60) {
+    feedbackTitle = `Great Effort! You Know Many Daily Activities!`;
+    feedbackSummary = `You completed most tasks well. Check the coaching notes below to fix any missed answers and earn even more points!`;
+  }
+
+  const strengths = m.breakdown.filter(b => b.pts >= Math.ceil(b.max * 0.75)).map(b => b.name);
+  const toImprove = m.breakdown.filter(b => b.pts < Math.ceil(b.max * 0.75));
+  const mistakes = Object.values(appState.progress.mistakeLog || {});
+
+  return `
+  <section class="hero-panel">
+    <div class="results-hero">
+      <div>
+        <span class="badge positive">Final Learning Feedback</span>
+        <h1 class="display" style="margin-top: var(--space-sm);"><em>${feedbackTitle}</em></h1>
+        <p class="subhead" style="margin-top: var(--space-md); color: var(--on-surface-variant);">
+          ${escapeHtml(student)} (${escapeHtml(grade)} • ${escapeHtml(appState.progress.studentId)}) • Rank: <strong>#${rank || `—`}</strong>
+        </p>
+        <p class="muted" style="margin-top: var(--space-sm); max-width: 60ch;">${feedbackSummary}</p>
+
+        <div class="stats-grid" style="margin-top: var(--space-lg);">
+          <div class="stat-card">
+            <span class="kicker">Total Score</span>
+            <span class="stat-value tabular">${m.earnedPoints} / ${m.maxPoints}</span>
+          </div>
+          <div class="stat-card">
+            <span class="kicker">Accuracy (Current)</span>
+            <span class="stat-value tabular">${m.accuracyPct}%</span>
+          </div>
+          <div class="stat-card">
+            <span class="kicker">1st Attempt Acc.</span>
+            <span class="stat-value tabular">${m.firstAttemptAccuracy}%</span>
+          </div>
+          <div class="stat-card">
+            <span class="kicker">Completed</span>
+            <span class="stat-value tabular">${m.completedCount} / ${m.totalActivities}</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-xl);">
+          <button type="button" class="btn btn-primary" onclick="goToActivity(0)">
+            <i data-lucide="eye" aria-hidden="true"></i>
+            <span>REVIEW WORKSHEET</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="openLeaderboardPage()">
+            <i data-lucide="trophy" aria-hidden="true"></i>
+            <span>LEADERBOARD</span>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="exportSessionReport()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>INDIVIDUAL REPORT (.TXT)</span>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="resetCurrentStudentProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>RESET MY PROGRESS</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card tint-sky" style="text-align: center;">
+        <div style="max-width: 220px; margin: 0 auto;">${renderSceneSVG(`wake_up`)}</div>
+        <h2 class="subhead" style="margin-top: var(--space-md);">Milo is cheering for you, ${escapeHtml(student)}!</h2>
+        <p class="muted" style="margin-top: var(--space-xs);">
+          Correct: ${m.totalCorrectItems} • Incorrect: ${m.totalIncorrectItems} • Unanswered: ${m.totalUnansweredItems}
+        </p>
+        <button type="button" class="btn btn-soft btn-sm" style="margin-top: var(--space-sm);" onclick="speakText('${escapeAttr(feedbackTitle)}')">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span>Hear Feedback</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card-grid-lg" style="margin-top: var(--space-xl);">
+      <div class="card tint-positive">
+        <h3 class="subhead">Your Strengths</h3>
+        ${strengths.length === 0
+          ? `<p class="muted" style="margin-top: var(--space-sm);">Keep answering activities to discover your strongest English skills!</p>`
+          : `<ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg);">${strengths.map(s => `<li><strong>${s}</strong></li>`).join(``)}</ul>`}
+      </div>
+      <div class="card tint-grape">
+        <h3 class="subhead">Areas to Practice Next</h3>
+        ${toImprove.length === 0
+          ? `<p class="muted" style="margin-top: var(--space-sm);">Fantastic! You scored 75% or higher in every activity!</p>`
+          : `<ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg);">
+              ${toImprove.map(b => `<li><strong>${b.name}</strong> (${b.pts}/${b.max} pts) — Tap card below to review and practice!</li>`).join(``)}
+            </ul>`}
+      </div>
+    </div>
+
+    ${mistakes.length > 0 ? `
+    <div class="card tint-sky" style="margin-top: var(--space-xl);">
+      <h3 class="subhead">Questions to Review (${mistakes.length})</h3>
+      <div class="options-stack" style="margin-top: var(--space-md);">
+        ${mistakes.map(mk => `<div class="feedback-banner ${mk.resolved ? `success` : `retry`}" style="margin-top: 0;">
+          <div class="feedback-title">
+            <i data-lucide="${mk.resolved ? `check-circle` : `lightbulb`}" aria-hidden="true"></i>
+            <span>${mk.resolved ? `Improved &amp; Fixed:` : `Needs Review:`}</span>
+          </div>
+          <p class="feedback-detail">${escapeHtml(mk.summary)}</p>
+        </div>`).join(``)}
+      </div>
+    </div>
+    ` : ``}
+
+    <div style="margin-top: var(--space-xl);">
+      <h3 class="subhead" style="margin-bottom: var(--space-md);">Activity-by-Activity Performance (Tap to Review)</h3>
+      <div class="card-grid">
+        ${m.breakdown.map(b => `<button type="button" class="card" style="text-align: left; cursor: pointer; border: none;" onclick="goToActivity(${b.idx})">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <strong style="font-size: 0.95rem;">${b.name}</strong>
+            <span class="badge ${b.done ? `positive` : `grape`}">${b.pts}/${b.max}</span>
+          </div>
+          <p class="muted tabular" style="margin-top: var(--space-xs); font-weight: 700;">${b.status} • ${b.accuracy}% acc.</p>
+          <p class="muted" style="font-size: 0.85rem; margin-top: var(--space-xs);">${b.scoreText}</p>
+        </button>`).join(``)}
+      </div>
+    </div>
+  </section>
+  `;
+}
+
+/* =========================================================================
+   19. TEACHER DASHBOARD, BACKUP/RESTORE & EXPORTS
+   ========================================================================= */
+function renderTeacherDashboardView() {
+  const allStudents = Object.values(appState.profiles || {}).filter(p => p && p.studentName);
+  const classOptions = Array.from(new Set(allStudents.map(s => (s.studentClass || `Unassigned`).trim()))).sort();
+
+  const filtered = allStudents.filter(s => {
+    const cls = (s.studentClass || `Unassigned`).trim();
+    const matchClass = appState.teacherClassFilter === `all` || cls === appState.teacherClassFilter;
+    const q = (appState.teacherSearch || ``).trim().toLowerCase();
+    const matchName = !q || s.studentName.toLowerCase().includes(q) || s.studentId.toLowerCase().includes(q);
+    return matchClass && matchName;
+  });
+
+  let completedStudents = 0, inProgressStudents = 0, notStartedStudents = 0;
+  let sumScore = 0, sumAcc = 0;
+  const activityTotals = ACTIVITIES.map(a => ({ name: a.title, max: a.maxPts, sumPts: 0, sumAcc: 0, count: 0 }));
+  const mistakeCounts = {};
+
+  allStudents.forEach(s => {
+    const m = computeMetricsFor(s);
+    if (m.completedCount === ACTIVITIES.length) completedStudents++;
+    else if (m.completedCount > 0 || m.totalAttemptedItems > 0) inProgressStudents++;
+    else notStartedStudents++;
+    sumScore += m.earnedPoints;
+    sumAcc += m.accuracyPct;
+    m.breakdown.forEach((b, idx) => {
+      activityTotals[idx].sumPts += b.pts;
+      activityTotals[idx].sumAcc += b.accuracy;
+      activityTotals[idx].count++;
+    });
+    Object.values(s.mistakeLog || {}).forEach(mk => {
+      if (!mk.resolved) {
+        mistakeCounts[mk.summary] = (mistakeCounts[mk.summary] || 0) + 1;
+      }
+    });
+  });
+
+  const avgScore = allStudents.length > 0 ? Math.round(sumScore / allStudents.length) : 0;
+  const avgAcc = allStudents.length > 0 ? Math.round(sumAcc / allStudents.length) : 0;
+  const topMistakes = Object.entries(mistakeCounts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const inspected = appState.teacherSelectedId && appState.profiles[appState.teacherSelectedId] ? appState.profiles[appState.teacherSelectedId] : null;
+  const inspectedMetrics = inspected ? computeMetricsFor(inspected) : null;
+
+  return `
+  <section class="hero-panel">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+      <div>
+        <span class="badge grape">Classroom Management &amp; Assessment</span>
+        <h1 class="display" style="margin-top: var(--space-xs);">Teacher <em>Dashboard</em></h1>
+        <p class="muted" style="margin-top: var(--space-xs);">
+          Live metrics computed from genuine stored student records (${allStudents.length} registered).
+        </p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+        <button type="button" class="btn btn-primary btn-sm" onclick="goHome()">
+          <i data-lucide="home" aria-hidden="true"></i>
+          <span>Student Registration</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openLeaderboardPage()">
+          <i data-lucide="trophy" aria-hidden="true"></i>
+          <span>Leaderboard</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="feedback-banner info" style="margin-top: var(--space-md);">
+      <div class="feedback-title">
+        <i data-lucide="shield-alert" aria-hidden="true"></i>
+        <span>Platform Architecture Note (No Server-Side Auth)</span>
+      </div>
+      <p class="feedback-detail">
+        Because this worksheet runs as a client-side standalone HTML artifact without a backend server, there is no server-enforced teacher password login or automatic multi-device cloud sync. Use the JSON Backup &amp; Restore tools below to safeguard and transfer classroom data reliably.
+      </p>
+    </div>
+
+    <!-- Classroom Overview Stats -->
+    <div class="stats-grid" style="margin-top: var(--space-lg);">
+      <div class="stat-card">
+        <span class="kicker">Registered Students</span>
+        <span class="stat-value tabular">${allStudents.length}</span>
+      </div>
+      <div class="stat-card">
+        <span class="kicker">Completed Worksheets</span>
+        <span class="stat-value tabular">${completedStudents}</span>
+      </div>
+      <div class="stat-card">
+        <span class="kicker">In Progress</span>
+        <span class="stat-value tabular">${inProgressStudents}</span>
+      </div>
+      <div class="stat-card">
+        <span class="kicker">Avg Class Score</span>
+        <span class="stat-value tabular">${avgScore} / 100</span>
+      </div>
+      <div class="stat-card">
+        <span class="kicker">Avg Accuracy</span>
+        <span class="stat-value tabular">${avgAcc}%</span>
+      </div>
+    </div>
+
+    <!-- Backup, Restore & Export Center -->
+    <div class="card tint-sky" style="margin-top: var(--space-xl);">
+      <h2 class="subhead">Classroom Backup, Restore &amp; Data Export</h2>
+      <p class="muted" style="margin-top: var(--space-xs);">
+        <strong>Individual Report (.txt):</strong> Exports one student's feedback. •
+        <strong>Classroom Export (.csv):</strong> Spreadsheet table for Excel/Sheets. •
+        <strong>Full Backup (.json):</strong> Complete restorable classroom snapshot. •
+        <strong>Restore (.json):</strong> Validates and imports a backup file.
+      </p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-md);">
+        <button type="button" class="btn btn-primary btn-sm" onclick="exportFullJsonBackup()">
+          <i data-lucide="database" aria-hidden="true"></i>
+          <span>1. Full Classroom Backup (.json)</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportClassroomCsv()">
+          <i data-lucide="file-spreadsheet" aria-hidden="true"></i>
+          <span>2. Classroom Spreadsheet Export (.csv)</span>
+        </button>
+        <label class="btn btn-soft btn-sm" style="cursor: pointer;">
+          <i data-lucide="upload" aria-hidden="true"></i>
+          <span>3. Upload JSON Backup to Restore</span>
+          <input type="file" accept=".json,application/json" class="hidden" onchange="handleBackupFileUpload(event)">
+        </label>
+      </div>
+
+      <div data-ref="restore-feedback" class="feedback-banner info hidden" style="margin-top: var(--space-md);" role="status"></div>
+
+      ${appState.pendingRestoreData ? `
+      <div class="feedback-banner retry" style="margin-top: var(--space-md);">
+        <div class="feedback-title">
+          <i data-lucide="alert-triangle" aria-hidden="true"></i>
+          <span>Backup Validated: ${appState.pendingRestoreData.studentCount} Student Record(s) (Exported ${escapeHtml(appState.pendingRestoreData.exportedAt)})</span>
+        </div>
+        <p class="feedback-detail">Choose how to restore without accidental data loss:</p>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs);">
+          <button type="button" class="btn btn-primary btn-sm" onclick="confirmRestoreBackup('merge')">
+            Merge Records (Keep Existing + Add/Update)
+          </button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="confirmRestoreBackup('replace')">
+            Replace Entire Classroom Data
+          </button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="cancelRestoreBackup()">
+            Cancel
+          </button>
+        </div>
+      </div>
+      ` : ``}
+    </div>
+
+    <!-- Activity-by-Activity Difficulty & Common Mistakes -->
+    <div class="card-grid-lg" style="margin-top: var(--space-xl);">
+      <div class="card tint-grape">
+        <h3 class="subhead">Activity-by-Activity Class Average</h3>
+        <div class="options-stack" style="margin-top: var(--space-md); gap: var(--space-sm);">
+          ${activityTotals.map(at => {
+            const avgP = at.count > 0 ? Math.round((at.sumPts / at.count) * 10) / 10 : 0;
+            const pct = Math.round((avgP / at.max) * 100);
+            return `<div>
+              <div class="progress-meta">
+                <strong style="font-size: 0.9rem;">${at.name}</strong>
+                <span class="tabular" style="font-size: 0.85rem;">${avgP} / ${at.max} pts (${pct}%)</span>
+              </div>
+              <div class="progress-track" style="margin-top: 4px;">
+                <div class="progress-fill ${pct < 60 ? `pink` : `positive`}" style="width: ${pct}%;"></div>
+              </div>
+            </div>`;
+          }).join(``)}
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="subhead">Common Unresolved Mistakes</h3>
+        ${topMistakes.length === 0
+          ? `<p class="muted" style="margin-top: var(--space-sm);">No unresolved student mistakes recorded yet.</p>`
+          : `<ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg);">
+              ${topMistakes.map(([msg, cnt]) => `<li style="margin-bottom: var(--space-xs);"><strong>(${cnt} student${cnt > 1 ? `s` : ``})</strong> ${escapeHtml(msg)}</li>`).join(``)}
+            </ul>`}
+      </div>
+    </div>
+
+    <!-- Student Progress Table + Filters -->
+    <div style="margin-top: var(--space-xl);">
+      <div class="controls-row" style="margin-bottom: var(--space-md);">
+        <h2 class="subhead">Classroom Student List (${filtered.length})</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-md);">
+          <div class="field-group" style="min-width: 180px;">
+            <label class="field-label" for="td-class-filter">Filter by Class</label>
+            <select id="td-class-filter" class="select-pill" onchange="setTeacherClassFilter(this.value)">
+              <option value="all" ${appState.teacherClassFilter === `all` ? `selected` : ``}>All Classes</option>
+              ${classOptions.map(c => `<option value="${escapeAttr(c)}" ${appState.teacherClassFilter === c ? `selected` : ``}>${escapeHtml(c)}</option>`).join(``)}
+            </select>
+          </div>
+          <div class="field-group" style="min-width: 220px;">
+            <label class="field-label" for="td-search-input">Search Name or ID</label>
+            <input type="text" id="td-search-input" class="input-pill" value="${escapeHtml(appState.teacherSearch || ``)}"
+              placeholder="Search student…" oninput="setTeacherSearch(this.value)">
+          </div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Class</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+              <th>Completed</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.length === 0 ? `
+            <tr><td colspan="7" style="text-align: center; padding: var(--space-xl);">No matching student records found.</td></tr>
+            ` : filtered.map(s => {
+              const m = computeMetricsFor(s);
+              return `<tr>
+                <td class="tabular">${escapeHtml(s.studentId)}</td>
+                <td><strong>${escapeHtml(s.studentName)}</strong></td>
+                <td>${escapeHtml(s.studentClass || `SD`)}</td>
+                <td class="tabular"><strong>${m.earnedPoints}</strong> / ${m.maxPoints}</td>
+                <td class="tabular">${m.accuracyPct}%</td>
+                <td class="tabular">${m.completedCount} / 8</td>
+                <td>
+                  <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+                    <button type="button" class="btn btn-soft btn-sm" onclick="inspectTeacherStudent('${escapeAttr(s.studentId)}')">Review</button>
+                    <button type="button" class="btn btn-soft btn-sm" onclick="exportStudentReportById('${escapeAttr(s.studentId)}')">Report</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudentProfile('${escapeAttr(s.studentId)}', this)">Delete</button>
+                  </div>
+                </td>
+              </tr>`;
+            }).join(``)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    ${inspected && inspectedMetrics ? `
+    <div class="card tint-grape" style="margin-top: var(--space-xl);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+        <div>
+          <span class="kicker">Student Answer &amp; Writing Review</span>
+          <h3 class="subhead">${escapeHtml(inspected.studentName)} (${escapeHtml(inspected.studentId)}) — ${inspectedMetrics.earnedPoints}/${inspectedMetrics.maxPoints} pts</h3>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" onclick="inspectTeacherStudent('')">Close Review</button>
+      </div>
+
+      <div class="card-grid-lg" style="margin-top: var(--space-md);">
+        <div class="card">
+          <h4 class="subhead">Activity 7 Writing (Timeline)</h4>
+          <ul style="margin: var(--space-sm) 0; padding-left: var(--space-lg);">
+            ${(inspected.timelineSentences || []).map((s, i) => `<li><strong>#${i + 1}:</strong> ${escapeHtml(s || `(empty)`)}</li>`).join(``)}
+          </ul>
+          <div class="field-group">
+            <label class="field-label" for="tr-tl-pts">Teacher Override Points (0–10, blank = auto)</label>
+            <input type="number" id="tr-tl-pts" class="input-pill" min="0" max="10"
+              value="${typeof (inspected.teacherReviews && inspected.teacherReviews.timelineOverridePts) === `number` ? inspected.teacherReviews.timelineOverridePts : ``}"
+              onchange="setTeacherWritingGrade('${escapeAttr(inspected.studentId)}', 'timeline', this.value)">
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 class="subhead">Activity 8 Writing (Final Routine)</h4>
+          <ul style="margin: var(--space-sm) 0; padding-left: var(--space-lg);">
+            ${(inspected.challengeSentences || []).map((s, i) => `<li><strong>#${i + 1}:</strong> ${escapeHtml(s || `(empty)`)}</li>`).join(``)}
+          </ul>
+          <div class="field-group">
+            <label class="field-label" for="tr-ch-pts">Teacher Override Points (0–10, blank = auto)</label>
+            <input type="number" id="tr-ch-pts" class="input-pill" min="0" max="10"
+              value="${typeof (inspected.teacherReviews && inspected.teacherReviews.challengeOverridePts) === `number` ? inspected.teacherReviews.challengeOverridePts : ``}"
+              onchange="setTeacherWritingGrade('${escapeAttr(inspected.studentId)}', 'challenge', this.value)">
+          </div>
+        </div>
+      </div>
+    </div>
+    ` : ``}
+  </section>
+  `;
+}
+
+function setTeacherClassFilter(val) { appState.teacherClassFilter = val; renderApp(); }
+function setTeacherSearch(val) { appState.teacherSearch = val; renderApp(); }
+function inspectTeacherStudent(id) { appState.teacherSelectedId = id; renderApp(); }
+
+function setTeacherWritingGrade(studentId, area, rawVal) {
+  const prof = appState.profiles[studentId];
+  if (!prof) return;
+  if (!prof.teacherReviews) prof.teacherReviews = {};
+  const trimmed = String(rawVal || ``).trim();
+  const parsed = trimmed === `` ? null : Math.max(0, Math.min(10, Number(trimmed)));
+  if (area === `timeline`) {
+    prof.teacherReviews.timelineOverridePts = Number.isFinite(parsed) ? parsed : null;
+    prof.teacherReviews.timelineStatus = parsed !== null ? `Teacher Graded (${parsed}/10)` : `pending`;
+  } else {
+    prof.teacherReviews.challengeOverridePts = Number.isFinite(parsed) ? parsed : null;
+    prof.teacherReviews.challengeStatus = parsed !== null ? `Teacher Graded (${parsed}/10)` : `pending`;
+  }
+  if (appState.progress && appState.progress.studentId === studentId) {
+    appState.progress = normalizeProgressObject(prof, studentId);
+  }
+  playChime(`success`);
+  renderApp();
+  saveState();
+}
+
+/* =========================================================================
+   20. EXPORT & JSON BACKUP / RESTORE ENGINE
+   ========================================================================= */
+function triggerDownloadHelper(content, contentType, filename) {
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content,
+      contentType,
+      encoding: `UTF-8`,
+      filename
+    });
+    return;
+  }
+  try {
+    const blob = new Blob([content], { type: `${contentType};charset=utf-8` });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement(`a`);
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } catch (e) {}
+}
+
+function buildTimestampSlug() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, `0`);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}`;
+}
+
+function exportStudentReportById(studentId) {
+  const prof = studentId ? appState.profiles[studentId] : appState.progress;
+  if (!prof) return;
+  const m = computeMetricsFor(prof);
+  const lines = [
+    `MY DAILY ACTIVITIES — INDIVIDUAL STUDENT REPORT`,
+    `Exported: ${new Date().toISOString()}`,
+    `Student ID: ${prof.studentId}`,
+    `Name: ${prof.studentName} (${prof.studentClass || `Elementary`})`,
+    `Total Score: ${m.earnedPoints} / ${m.maxPoints} pts (${m.scorePct}%)`,
+    `Current Accuracy: ${m.accuracyPct}% | First-Attempt Accuracy: ${m.firstAttemptAccuracy}%`,
+    `Correct: ${m.totalCorrectItems} | Incorrect: ${m.totalIncorrectItems} | Unanswered: ${m.totalUnansweredItems}`,
+    `Activities Completed: ${m.completedCount} / ${m.totalActivities}`,
+    ``,
+    `ACTIVITY BREAKDOWN:`,
+    ...m.breakdown.map(b => `- ${b.name} [${b.status}]: ${b.pts}/${b.max} pts (${b.scoreText})`)
+  ];
+  const safeName = (prof.studentName || `student`).toLowerCase().replace(/[^a-z0-9]+/g, `-`);
+  triggerDownloadHelper(lines.join(`\n`), `text/plain`, `student-report-${safeName}-${prof.studentId}-${buildTimestampSlug()}.txt`);
+}
+
+function exportSessionReport() {
+  exportStudentReportById(``);
+}
+
+function csvEscape(v) {
+  const s = String(v == null ? `` : v).replace(/"/g, `""`);
+  return `"${s}"`;
+}
+
+function exportClassroomCsv() {
+  const students = Object.values(appState.profiles || {}).filter(p => p && p.studentName);
+  const headers = [
+    `Student ID`, `Student Name`, `Class`, `Total Score`, `Max Score`, `Score %`,
+    `Accuracy %`, `1st Attempt Accuracy %`, `Completed Activities`,
+    ...ACTIVITIES.map(a => `${a.title} (/${a.maxPts})`),
+    `Last Updated`
+  ];
+  const rows = students.map(s => {
+    const m = computeMetricsFor(s);
+    return [
+      s.studentId, s.studentName, s.studentClass || ``, m.earnedPoints, m.maxPoints, m.scorePct,
+      m.accuracyPct, m.firstAttemptAccuracy, m.completedCount,
+      ...m.breakdown.map(b => b.pts),
+      s.updatedAt || ``
+    ].map(csvEscape).join(`,`);
+  });
+  const csv = [headers.map(csvEscape).join(`,`), ...rows].join(`\n`);
+  triggerDownloadHelper(csv, `text/csv`, `my-daily-activities-classroom-${buildTimestampSlug()}.csv`);
+}
+
+function exportFullJsonBackup() {
+  syncCurrentProfileRecord();
+  const payload = {
+    schema: `my-daily-activities-classroom-backup`,
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    maxScore: MAX_TOTAL_SCORE,
+    studentCount: Object.keys(appState.profiles || {}).length,
+    profiles: appState.profiles || {}
+  };
+  const jsonText = JSON.stringify(payload, null, 2);
+  triggerDownloadHelper(jsonText, `text/plain`, `my-daily-activities-backup-${buildTimestampSlug()}.json`);
+}
+
+function showRestoreFeedback(msg, isError) {
+  const stage = document.getElementById(`stage-container`);
+  const box = stage ? stage.querySelector(`[data-ref="restore-feedback"]`) : null;
+  if (!box) return;
+  box.textContent = msg;
+  box.className = `feedback-banner ${isError ? `error` : `success`}`;
+  box.classList.remove(`hidden`);
+}
+
+function handleBackupFileUpload(ev) {
+  const file = ev && ev.target && ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(String(e.target.result || ``));
+      if (!parsed || typeof parsed !== `object` || parsed.schema !== `my-daily-activities-classroom-backup` || !parsed.profiles || typeof parsed.profiles !== `object`) {
+        appState.pendingRestoreData = null;
+        renderApp();
+        showRestoreFeedback(`Invalid backup file: missing required "my-daily-activities-classroom-backup" schema or student profiles object.`, true);
+        return;
+      }
+      const validProfiles = {};
+      let count = 0;
+      Object.keys(parsed.profiles).forEach(k => {
+        const raw = parsed.profiles[k];
+        if (raw && typeof raw === `object` && typeof raw.studentName === `string` && raw.studentName.trim()) {
+          const norm = normalizeProgressObject(raw, k);
+          validProfiles[norm.studentId] = norm;
+          count++;
+        }
+      });
+      if (count === 0) {
+        appState.pendingRestoreData = null;
+        renderApp();
+        showRestoreFeedback(`Backup file contains 0 valid student records. Nothing was changed.`, true);
+        return;
+      }
+      appState.pendingRestoreData = {
+        exportedAt: parsed.exportedAt || `Unknown date`,
+        studentCount: count,
+        profiles: validProfiles
+      };
+      renderApp();
+    } catch (err) {
+      appState.pendingRestoreData = null;
+      renderApp();
+      showRestoreFeedback(`Could not parse JSON backup file. Please upload a valid .json backup exported from this platform.`, true);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function confirmRestoreBackup(mode) {
+  if (!appState.pendingRestoreData) return;
+  const incoming = appState.pendingRestoreData.profiles;
+  if (mode === `replace`) {
+    appState.profiles = JSON.parse(JSON.stringify(incoming));
+  } else {
+    Object.keys(incoming).forEach(id => {
+      appState.profiles[id] = JSON.parse(JSON.stringify(incoming[id]));
+    });
+  }
+  const restoredCount = appState.pendingRestoreData.studentCount;
+  if (appState.activeStudentId && appState.profiles[appState.activeStudentId]) {
+    appState.progress = normalizeProgressObject(appState.profiles[appState.activeStudentId], appState.activeStudentId);
+  }
+  appState.pendingRestoreData = null;
+  playChime(`success`);
+  renderApp();
+  showRestoreFeedback(`Successfully restored ${restoredCount} student record(s) using "${mode}" mode!`, false);
+  saveState();
+}
+
+function cancelRestoreBackup() {
+  appState.pendingRestoreData = null;
+  renderApp();
+}
+
+/* =========================================================================
+   21. FOOTER, ESCAPING & MAIN DISPATCHER
+   ========================================================================= */
+function renderActivityFooter(idx) {
+  const hasPrev = idx > 0;
+  const hasNext = idx < ACTIVITIES.length - 1;
+  return `<div class="activity-footer">
+    <button type="button" class="btn btn-soft" ${!hasPrev ? `disabled` : ``} onclick="goToActivity(${idx - 1})">
+      <i data-lucide="arrow-left" aria-hidden="true"></i>
+      <span>Previous Activity</span>
+    </button>
+    <button type="button" class="btn btn-primary" onclick="goToActivity(${idx + 1})">
+      <span>${hasNext ? `Next Activity` : `See Final Feedback`}</span>
+      <i data-lucide="arrow-right" aria-hidden="true"></i>
+    </button>
+  </div>`;
+}
+
+function escapeHtml(str) {
+  return String(str || ``)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`)
+    .replace(/'/g, `&#39;`);
+}
+function escapeAttr(str) {
+  return escapeHtml(str).replace(/\\/g, `\\\\`);
+}
+
+function renderApp() {
+  const stage = document.getElementById(`stage-container`);
+  if (!stage) return;
+  updateHeader();
+  if (appState.view === `welcome`) {
+    stage.innerHTML = renderWelcomeView();
+  } else if (appState.view === `leaderboard`) {
+    stage.innerHTML = renderLeaderboardView();
+  } else if (appState.view === `results`) {
+    stage.innerHTML = renderResultsView();
+  } else if (appState.view === `teacher`) {
+    stage.innerHTML = renderTeacherDashboardView();
+  } else {
+    const idx = appState.progress.currentActivity || 0;
+    if (idx === 0) stage.innerHTML = renderActivity1();
+    else if (idx === 1) stage.innerHTML = renderActivity2();
+    else if (idx === 2) stage.innerHTML = renderActivity3();
+    else if (idx === 3) stage.innerHTML = renderActivity4();
+    else if (idx === 4) stage.innerHTML = renderActivity5();
+    else if (idx === 5) stage.innerHTML = renderActivity6();
+    else if (idx === 6) stage.innerHTML = renderActivity7();
+    else stage.innerHTML = renderPartCChallenge();
+  }
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+}
+
+async function initApp() {
+  await loadState();
+  renderApp();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
+Displaying My_Daily_Activities_—_Interactive_English_Learning_App_(Re.html.
